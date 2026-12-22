@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đấu Trường Tri Thức - KTCT Mác – Lênin</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            arena: {
+              bg: '#090D16',
+              card: 'rgba(17, 25, 40, 0.78)',
+              border: 'rgba(255, 255, 255, 0.12)',
+              accent: '#6366F1',
+              glow: '#818CF8',
+              success: '#10B981',
+              danger: '#F43F5E',
+              gold: '#F59E0B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090D16;
+      background-image:
+        radial-gradient(at 10% 15%, rgba(99, 102, 241, 0.22) 0px, transparent 50%),
+        radial-gradient(at 90% 10%, rgba(16, 185, 129, 0.16) 0px, transparent 45%),
+        radial-gradient(at 50% 95%, rgba(245, 158, 11, 0.12) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #F8FAFC;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism card */
+    .glass {
+      background: rgba(17, 25, 40, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+    }
+    .glass-light {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Subtle animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake { animation: shake 0.42s ease-in-out; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      50% { box-shadow: 0 0 24px 6px rgba(16, 185, 129, 0.25); }
+    }
+    .correct-glow { animation: pulseGlow 0.9s ease-out; }
+
+    /* ===== BATTLE ARENA ANIMATIONS ===== */
+    @keyframes idleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .char-idle { animation: idleFloat 2.6s ease-in-out infinite; }
+    .boss-idle { animation: idleFloat 3s ease-in-out infinite 0.4s; }
+
+    @keyframes heroAttack {
+      0% { transform: translateX(0) scale(1); }
+      35% { transform: translateX(65px) scale(1.1) rotate(5deg); }
+      60% { transform: translateX(52px) scale(1.06); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    .anim-hero-attack { animation: heroAttack 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes bossAttack {
+      0% { transform: translateX(0) scale(1); }
+      35% { transform: translateX(-65px) scale(1.12) rotate(-6deg); }
+      60% { transform: translateX(-50px) scale(1.05); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    .anim-boss-attack { animation: bossAttack 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes hitShake {
+      0%, 100% { transform: translateX(0); filter: brightness(1); }
+      20% { transform: translateX(-10px) rotate(-3deg); filter: brightness(2) sepia(1) hue-rotate(-50deg) saturate(4); }
+      40% { transform: translateX(10px) rotate(3deg); filter: brightness(1.8); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .anim-hit { animation: hitShake 0.48s ease-in-out; }
+
+    @keyframes beamShootRight {
+      0% { left: 22%; opacity: 1; transform: translateY(-50%) scale(0.6); }
+      75% { left: 72%; opacity: 1; transform: translateY(-50%) scale(1.25); }
+      100% { left: 78%; opacity: 0; transform: translateY(-50%) scale(1.8); }
+    }
+    .anim-beam-right { animation: beamShootRight 0.48s ease-in forwards; }
+
+    @keyframes beamShootLeft {
+      0% { left: 72%; opacity: 1; transform: translateY(-50%) scale(0.6); }
+      75% { left: 22%; opacity: 1; transform: translateY(-50%) scale(1.25); }
+      100% { left: 16%; opacity: 0; transform: translateY(-50%) scale(1.8); }
+    }
+    .anim-beam-left { animation: beamShootLeft 0.48s ease-in forwards; }
+
+    @keyframes dmgFloat {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      30% { opacity: 1; transform: translate(-50%, -26px) scale(1.25); }
+      100% { opacity: 0; transform: translate(-50%, -58px) scale(0.95); }
+    }
+    .anim-dmg-float { animation: dmgFloat 0.9s ease-out forwards; }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-6px, 4px); }
+      40% { transform: translate(6px, -4px); }
+      60% { transform: translate(-4px, -3px); }
+      80% { transform: translate(4px, 3px); }
+    }
+    .anim-screen-shake { animation: screenShake 0.35s ease-in-out; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.5); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(129, 140, 248, 0.8); }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Button tactile feel */
+    .btn-game {
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-game:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .option-btn {
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: rgba(99, 102, 241, 0.14);
+      border-color: rgba(129, 140, 248, 0.55);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+  <!-- Canvas cho hiệu ứng pháo hoa / confetti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast thông báo (thay thế hoàn toàn alert) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[9998] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Header cố định -->
+  <header class="sticky top-0 z-40 glass border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Logo & Trang chủ -->
+      <button onclick="goHome()" class="flex items-center gap-3 text-left group btn-game">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <div class="font-extrabold text-sm md:text-base tracking-tight bg-gradient-to-r from-white via-indigo-100 to-emerald-200 bg-clip-text text-transparent">
+            ĐẤU TRƯỜNG KTCT
+          </div>
+          <div class="text-[11px] text-slate-400 font-medium">Kinh tế chính trị Mác – Lênin</div>
+        </div>
+      </button>
+
+      <!-- Thanh XP & Cấp độ nhanh -->
+      <div class="flex-1 max-w-xs hidden md:flex items-center gap-3 glass-light rounded-full px-4 py-1.5">
+        <div class="w-7 h-7 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-xs font-black" id="hdr-level-num">1</div>
+        <div class="flex-1">
+          <div class="flex justify-between text-[11px] mb-0.5">
+            <span class="font-semibold text-indigo-200" id="hdr-rank">Tân binh</span>
+            <span class="text-slate-400"><span id="hdr-xp">0</span> XP</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="hdr-xp-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Các nút điều khiển bên phải -->
+      <div class="flex items-center gap-2">
+        <!-- BGM Toggle -->
+        <button id="bgm-toggle" onclick="toggleBGM()" title="Bật/Tắt nhạc nền kịch tính (BGM)"
+          class="px-2.5 py-2 rounded-xl glass-light hover:bg-white/10 text-xs font-bold btn-game flex items-center gap-1.5">
+          <span id="bgm-icon">🎵</span>
+          <span class="hidden md:inline" id="bgm-label">Nhạc</span>
+        </button>
+
+        <!-- SFX Toggle -->
+        <button id="sound-toggle" onclick="toggleSound()" title="Bật/Tắt hiệu ứng âm thanh (SFX)"
+          class="p-2.5 rounded-xl glass-light hover:bg-white/10 text-slate-200 btn-game flex items-center justify-center">
+          <svg id="icon-sound-on" class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="icon-sound-off" class="w-5 h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+
+        <!-- Thanh chỉnh âm lượng gọn -->
+        <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.5"
+          oninput="setMasterVolume(this.value)" title="Âm lượng"
+          class="hidden lg:block w-16 accent-indigo-500 cursor-pointer" />
+
+        <button onclick="openJsonModal()" title="Nhập / Xuất ngân hàng câu hỏi JSON"
+          class="px-3 py-2 rounded-xl glass-light hover:bg-white/10 text-xs font-semibold text-indigo-200 btn-game flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span class="hidden sm:inline">Dữ liệu JSON</span>
+        </button>
+
+        <button onclick="goHome()" id="btn-home-nav" class="hidden px-3 py-2 rounded-xl bg-indigo-600/80 hover:bg-indigo-500 text-xs font-semibold text-white btn-game">
+          Trang chủ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: TRANG CHỦ ==================== -->
+    <section id="view-home" class="space-y-8 animate-pop">
+      <!-- Hero Banner -->
+      <div class="glass rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-56 h-56 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-12 -bottom-12 w-56 h-56 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Ngân hàng câu hỏi chuẩn Giáo trình Bộ GD&ĐT (2019)
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+              Chinh phục môn <span class="bg-gradient-to-r from-indigo-400 via-purple-300 to-emerald-300 bg-clip-text text-transparent">Kinh tế chính trị Mác – Lênin</span>
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Ôn luyện theo từng chương với phản hồi tức thì, hiệu ứng combo streak, hoặc bước vào phòng thi thử 60 phút với 40 câu hỏi ngẫu nhiên chuẩn cấu trúc đề thi.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="startExamMode()"
+                class="btn-game px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-emerald-500 hover:brightness-110 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/30 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Thi thử 60 phút (40 câu)
+              </button>
+              <a href="#chapters-grid"
+                class="btn-game px-5 py-3.5 rounded-2xl glass-light hover:bg-white/10 text-slate-100 font-semibold text-sm sm:text-base flex items-center gap-2">
+                <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+                </svg>
+                Chọn chương ôn tập
+              </a>
+            </div>
+          </div>
+
+          <!-- Thẻ thống kê người chơi -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 lg:w-80 shrink-0">
+            <div class="glass-light rounded-2xl p-4">
+              <div class="text-xs text-slate-400 font-medium">Cấp độ hiện tại</div>
+              <div class="text-xl font-black text-amber-300 mt-1" id="stat-rank">Tân binh</div>
+              <div class="text-[11px] text-slate-400 mt-0.5"><span id="stat-xp">0</span> XP</div>
+            </div>
+            <div class="glass-light rounded-2xl p-4">
+              <div class="text-xs text-slate-400 font-medium">Điểm thi cao nhất</div>
+              <div class="text-2xl font-black text-emerald-400 mt-1" id="stat-highscore">0.0</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Thang điểm 10</div>
+            </div>
+            <div class="glass-light rounded-2xl p-4">
+              <div class="text-xs text-slate-400 font-medium">Chuỗi đúng kỷ lục</div>
+              <div class="text-2xl font-black text-indigo-300 mt-1" id="stat-maxcombo">0 🔥</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Combo streak</div>
+            </div>
+            <div class="glass-light rounded-2xl p-4">
+              <div class="text-xs text-slate-400 font-medium">Ngân hàng câu hỏi</div>
+              <div class="text-2xl font-black text-white mt-1" id="stat-totalq">0</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">6 chương sẵn sàng</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danh sách 6 chương -->
+      <div id="chapters-grid" class="space-y-4 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Ôn tập theo từng chương</h2>
+            <p class="text-sm text-slate-400">Trả lời từng câu, nhận phản hồi tức thì, cộng XP và đánh dấu câu cần xem lại.</p>
+          </div>
+          <div id="flagged-filter-wrap" class="hidden">
+            <button onclick="startFlaggedPractice()"
+              class="btn-game px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold hover:bg-amber-500/30 flex items-center gap-1.5">
+              <span>★</span> Ôn lại <span id="flagged-count-badge">0</span> câu đã đánh dấu
+            </button>
+          </div>
+        </div>
+
+        <div id="chapter-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+
+      <!-- Lịch sử thi thử gần đây -->
+      <div class="glass rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            Lịch sử thi thử gần đây
+          </h3>
+          <button onclick="clearHistory()" class="text-xs text-slate-400 hover:text-rose-400 transition">Xóa lịch sử</button>
+        </div>
+        <div id="history-list" class="space-y-2 text-sm text-slate-400">
+          Chưa có lượt thi thử nào. Hãy thử sức với chế độ <strong class="text-indigo-300">Thi thử 60 phút</strong> nhé!
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ÔN TẬP TỪNG CHƯƠNG ==================== -->
+    <section id="view-practice" class="hidden space-y-6 animate-pop max-w-3xl mx-auto">
+      <!-- Thanh tiêu đề & combo -->
+      <div class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs text-indigo-300 font-semibold uppercase tracking-wider" id="prac-chapter-tag">Chương 1</div>
+          <h2 class="text-base sm:text-lg font-bold text-white" id="prac-chapter-title">Đang ôn tập</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold flex items-center gap-1.5">
+            <span>🔥 Combo:</span>
+            <span id="prac-combo">0</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+            <span id="prac-score">0</span>/<span id="prac-total">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="w-full h-2.5 bg-slate-800/80 rounded-full overflow-hidden">
+        <div id="prac-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- ===== SÂN KHẤU ĐẤU TRƯỜNG (ÔN TẬP) ===== -->
+      <div id="prac-arena" class="glass rounded-3xl p-4 sm:p-5 relative overflow-hidden border border-indigo-400/20">
+        <!-- Hiệu ứng nền đấu trường -->
+        <div class="absolute inset-0 bg-gradient-to-r from-indigo-600/10 via-transparent to-rose-600/10 pointer-events-none"></div>
+        <div class="relative z-10 flex items-end justify-between gap-2 sm:gap-6 min-h-[155px]">
+          <!-- Nhân vật người chơi -->
+          <div class="w-[42%] flex flex-col items-center gap-1.5 relative">
+            <div id="prac-hero-bubble" class="px-2.5 py-1 rounded-xl bg-indigo-500/25 border border-indigo-300/40 text-[10px] sm:text-xs font-bold text-indigo-100 text-center max-w-full truncate transition-all">
+              Sẵn sàng chiến đấu!
+            </div>
+            <div id="prac-hero-wrap" class="char-idle w-24 h-24 sm:w-28 sm:h-28"></div>
+            <div class="w-full max-w-[140px]">
+              <div class="flex justify-between text-[10px] font-bold text-emerald-300 mb-0.5">
+                <span>Học giả</span>
+                <span id="prac-hero-hp-text">❤️❤️❤️❤️❤️</span>
+              </div>
+              <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-white/10">
+                <div id="prac-hero-hp-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-300 transition-all duration-300" style="width:100%"></div>
+              </div>
+            </div>
+            <div id="prac-hero-dmg" class="pointer-events-none absolute top-8 left-1/2 font-black text-lg text-rose-400 drop-shadow opacity-0"></div>
+          </div>
+
+          <!-- Huy hiệu VS & Projectile -->
+          <div class="flex flex-col items-center justify-center pb-8 shrink-0">
+            <div class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 font-black text-xs tracking-widest">VS</div>
+          </div>
+
+          <!-- Nhân vật Boss -->
+          <div class="w-[42%] flex flex-col items-center gap-1.5 relative">
+            <div id="prac-boss-bubble" class="px-2.5 py-1 rounded-xl bg-rose-500/25 border border-rose-300/40 text-[10px] sm:text-xs font-bold text-rose-100 text-center max-w-full truncate transition-all">
+              Thử trả lời xem!
+            </div>
+            <div id="prac-boss-wrap" class="boss-idle w-24 h-24 sm:w-28 sm:h-28"></div>
+            <div class="w-full max-w-[140px]">
+              <div class="flex justify-between text-[10px] font-bold text-rose-300 mb-0.5">
+                <span id="prac-boss-name" class="truncate">Boss</span>
+                <span id="prac-boss-hp-text">100%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-white/10">
+                <div id="prac-boss-hp-bar" class="h-full bg-gradient-to-r from-rose-600 to-amber-400 transition-all duration-300" style="width:100%"></div>
+              </div>
+            </div>
+            <div id="prac-boss-dmg" class="pointer-events-none absolute top-8 left-1/2 font-black text-lg text-amber-300 drop-shadow opacity-0"></div>
+          </div>
+        </div>
+        <!-- Tia chưởng năng lượng -->
+        <div id="prac-projectile" class="hidden absolute top-1/2 -translate-y-1/2 w-10 h-10 rounded-full pointer-events-none z-20 flex items-center justify-center text-2xl">⚡</div>
+      </div>
+
+      <!-- Thẻ câu hỏi -->
+      <div id="prac-card" class="glass rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold" id="prac-q-index">Câu 1 / 10</span>
+            <span class="text-xs text-slate-400" id="prac-q-origin">Mã đề: #1</span>
+          </div>
+          <button id="prac-flag-btn" onclick="toggleFlagCurrentPractice()"
+            class="btn-game px-3 py-1.5 rounded-xl glass-light hover:bg-amber-500/20 text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+            <span id="prac-flag-icon">☆</span>
+            <span id="prac-flag-text">Đánh dấu</span>
+          </button>
+        </div>
+
+        <h3 class="text-lg sm:text-xl font-bold text-white leading-relaxed" id="prac-q-text">
+          Nội dung câu hỏi sẽ hiển thị ở đây...
+        </h3>
+
+        <div id="prac-options" class="grid grid-cols-1 gap-3">
+          <!-- Render options bằng JS -->
+        </div>
+
+        <!-- Hộp giải thích / kết quả -->
+        <div id="prac-feedback" class="hidden rounded-2xl p-4 border text-sm leading-relaxed"></div>
+
+        <!-- Nút điều hướng -->
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="prevPractice()" id="prac-prev-btn"
+            class="btn-game px-4 py-2.5 rounded-xl glass-light hover:bg-white/10 text-sm font-semibold text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed">
+            ← Câu trước
+          </button>
+          <button onclick="nextPractice()" id="prac-next-btn"
+            class="btn-game px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold text-white shadow-lg shadow-indigo-600/25">
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: THI THỬ 60 PHÚT ==================== -->
+    <section id="view-exam" class="hidden animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Cột trái: Câu hỏi -->
+        <div class="lg:col-span-8 space-y-5">
+          <!-- Header đồng hồ & nộp bài -->
+          <div class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div id="exam-timer-box" class="px-4 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/30 font-mono font-black text-lg text-indigo-200 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span id="exam-timer">60:00</span>
+              </div>
+              <div class="text-xs text-slate-300">
+                Đã làm: <strong class="text-emerald-400" id="exam-answered-count">0</strong>/40
+              </div>
+            </div>
+            <button onclick="openSubmitConfirm()"
+              class="btn-game px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:brightness-110 text-white text-sm font-bold shadow-lg shadow-emerald-600/25">
+              Nộp bài ngay
+            </button>
+          </div>
+
+          <!-- ===== SÂN KHẤU ĐẤU BOSS CUỐI (THI THỬ 60 PHÚT) ===== -->
+          <div id="exam-arena" class="glass rounded-3xl p-4 relative overflow-hidden border border-amber-400/25">
+            <div class="absolute inset-0 bg-gradient-to-r from-indigo-600/15 via-purple-600/10 to-rose-600/15 pointer-events-none"></div>
+            <div class="relative z-10 flex items-end justify-between gap-3 min-h-[125px]">
+              <div class="w-[42%] flex flex-col items-center gap-1 relative">
+                <div id="exam-hero-bubble" class="px-2 py-0.5 rounded-lg bg-indigo-500/25 border border-indigo-300/40 text-[10px] font-bold text-indigo-100 truncate max-w-full">Giữ vững phong độ!</div>
+                <div id="exam-hero-wrap" class="char-idle w-20 h-20 sm:w-24 sm:h-24"></div>
+                <div class="text-[10px] font-bold text-emerald-300">Học giả Dũng cảm</div>
+              </div>
+              <div class="flex flex-col items-center justify-center pb-6 shrink-0">
+                <div class="px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/50 text-amber-300 font-black text-[11px]">BOSS CUỐI</div>
+              </div>
+              <div class="w-[42%] flex flex-col items-center gap-1 relative">
+                <div id="exam-boss-bubble" class="px-2 py-0.5 rounded-lg bg-rose-500/25 border border-rose-300/40 text-[10px] font-bold text-rose-100 truncate max-w-full">40 câu thử thách!</div>
+                <div id="exam-boss-wrap" class="boss-idle w-20 h-20 sm:w-24 sm:h-24"></div>
+                <div class="w-full max-w-[135px]">
+                  <div class="flex justify-between text-[10px] font-bold text-amber-300 mb-0.5">
+                    <span>Quái thú Thi cử</span>
+                    <span id="exam-boss-hp-text">40/40</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-white/10">
+                    <div id="exam-boss-hp-bar" class="h-full bg-gradient-to-r from-amber-500 via-rose-500 to-purple-500 transition-all duration-300" style="width:100%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="exam-projectile" class="hidden absolute top-1/2 -translate-y-1/2 w-9 h-9 rounded-full pointer-events-none z-20 flex items-center justify-center text-xl">⚡</div>
+          </div>
+
+          <!-- Thẻ câu hỏi thi -->
+          <div class="glass rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-indigo-500/25 text-indigo-200 text-xs font-bold" id="exam-q-num">Câu 1 / 40</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs" id="exam-q-chapter">Chương 1</span>
+              </div>
+              <button id="exam-flag-btn" onclick="toggleExamFlag()"
+                class="btn-game px-3 py-1.5 rounded-xl glass-light hover:bg-amber-500/20 text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+                <span id="exam-flag-icon">🚩</span>
+                <span id="exam-flag-text">Gắn cờ</span>
+              </button>
+            </div>
+
+            <h3 class="text-lg sm:text-xl font-bold text-white leading-relaxed" id="exam-q-text">...</h3>
+
+            <div id="exam-options" class="grid grid-cols-1 gap-3"></div>
+
+            <div class="flex items-center justify-between pt-2">
+              <button onclick="examPrev()" id="exam-prev-btn"
+                class="btn-game px-4 py-2.5 rounded-xl glass-light hover:bg-white/10 text-sm font-semibold text-slate-200 disabled:opacity-40">
+                ← Câu trước
+              </button>
+              <button onclick="examNext()" id="exam-next-btn"
+                class="btn-game px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-bold text-white">
+                Câu tiếp →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Bảng điều hướng 40 câu -->
+        <aside class="lg:col-span-4 glass rounded-3xl p-5 space-y-4 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-white text-sm">Bảng câu hỏi (40 câu)</h3>
+            <span class="text-[11px] text-slate-400">Nhấn để chuyển nhanh</span>
+          </div>
+          <div id="exam-nav-grid" class="grid grid-cols-8 sm:grid-cols-10 lg:grid-cols-5 gap-2">
+            <!-- Render 40 ô số -->
+          </div>
+          <div class="pt-3 border-t border-white/10 flex flex-wrap gap-3 text-[11px] text-slate-300">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span>Đang chọn</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500/80 inline-block"></span>Đã làm</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span>Gắn cờ</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-800 border border-white/15 inline-block"></span>Chưa làm</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: KẾT QUẢ THI THỬ ==================== -->
+    <section id="view-result" class="hidden space-y-6 animate-pop max-w-4xl mx-auto">
+      <div class="glass rounded-3xl p-6 sm:p-8 text-center space-y-4 relative overflow-hidden">
+        <div class="text-xs font-bold uppercase tracking-widest text-indigo-300">Kết quả bài thi thử 60 phút</div>
+        <div class="text-6xl sm:text-7xl font-black bg-gradient-to-r from-emerald-300 via-indigo-200 to-amber-300 bg-clip-text text-transparent" id="res-score-10">
+          8.5
+        </div>
+        <div class="text-lg font-bold text-white" id="res-badge-title">Xuất sắc!</div>
+        <div class="flex flex-wrap justify-center gap-4 text-sm text-slate-300 pt-2">
+          <span class="px-4 py-2 rounded-xl glass-light">Đúng: <strong class="text-emerald-400" id="res-correct">34</strong>/40</span>
+          <span class="px-4 py-2 rounded-xl glass-light">Sai: <strong class="text-rose-400" id="res-wrong">6</strong></span>
+          <span class="px-4 py-2 rounded-xl glass-light">Thời gian: <strong class="text-indigo-300" id="res-time">12:30</strong></span>
+          <span class="px-4 py-2 rounded-xl glass-light">XP nhận được: <strong class="text-amber-300" id="res-xp">+170 XP</strong></span>
+        </div>
+        <div class="pt-4 flex flex-wrap justify-center gap-3">
+          <button onclick="startExamMode()"
+            class="btn-game px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-emerald-500 text-white font-bold text-sm shadow-lg">
+            🔄 Làm lại đề mới
+          </button>
+          <button onclick="goHome()"
+            class="btn-game px-6 py-3 rounded-2xl glass-light hover:bg-white/10 text-white font-semibold text-sm">
+            Về trang chủ
+          </button>
+        </div>
+      </div>
+
+      <!-- Biểu đồ năng lực theo từng chương -->
+      <div class="glass rounded-3xl p-6 space-y-4">
+        <h3 class="text-lg font-bold text-white">Phân tích năng lực theo từng chương</h3>
+        <div id="res-chapter-chart" class="space-y-3"></div>
+      </div>
+
+      <!-- Xem lại chi tiết 40 câu -->
+      <div class="glass rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-bold text-white">Chi tiết đáp án 40 câu</h3>
+          <div class="flex gap-2">
+            <button onclick="filterResultReview('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/10 text-white">Tất cả</button>
+            <button onclick="filterResultReview('wrong')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-500/20 text-rose-300">Chỉ câu sai</button>
+          </div>
+        </div>
+        <div id="res-review-list" class="space-y-3 max-h-[600px] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL XÁC NHẬN NỘP BÀI ==================== -->
+  <div id="modal-submit" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass rounded-3xl p-6 max-w-md w-full space-y-4 animate-pop">
+      <h3 class="text-xl font-bold text-white">Xác nhận nộp bài?</h3>
+      <p class="text-sm text-slate-300" id="modal-submit-msg">Bạn đã hoàn thành 40/40 câu hỏi. Bạn có chắc muốn nộp bài ngay bây giờ?</p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="closeSubmitConfirm()" class="btn-game px-4 py-2.5 rounded-xl glass-light text-sm font-semibold text-slate-200">Làm tiếp</button>
+        <button onclick="submitExam()" class="btn-game px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white">Nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NHẬP / XUẤT JSON ==================== -->
+  <div id="modal-json" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass rounded-3xl p-6 max-w-2xl w-full space-y-4 animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Mở rộng / Xuất ngân hàng câu hỏi (JSON)</h3>
+        <button onclick="closeJsonModal()" class="text-slate-400 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Bạn có thể sao chép toàn bộ câu hỏi hiện tại hoặc dán thêm mảng JSON (cấu trúc:
+        <code class="text-indigo-300">[{"id":237,"chapter":1,"question":"...","options":["A","B","C","D"],"answer":0,"explain":"..."}]</code>) để mở rộng lên đủ 236 câu hỏi. Dữ liệu sẽ được lưu tự động vào trình duyệt.
+      </p>
+      <textarea id="json-textarea" rows="10"
+        class="w-full rounded-2xl bg-slate-950/90 border border-white/15 p-3 text-xs font-mono text-emerald-300 focus:outline-none focus:border-indigo-500"></textarea>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button onclick="resetDefaultQuestions()" class="btn-game px-3 py-2 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-semibold hover:bg-rose-500/30">
+          Khôi phục mặc định
+        </button>
+        <div class="flex gap-2">
+          <button onclick="exportCurrentJson()" class="btn-game px-4 py-2 rounded-xl glass-light text-xs font-semibold text-slate-200">
+            Sao chép JSON
+          </button>
+          <button onclick="importCustomJson()" class="btn-game px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">
+            Lưu & Áp dụng
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ---------- 1. METADATA 6 CHƯƠNG ----------
+    const CHAPTERS = [
+      { id: 1, short: "Chương 1", name: "Đối tượng, phương pháp & chức năng", desc: "Câu 1 – 19: Nền tảng lý luận KTCT Mác – Lênin", color: "from-indigo-500 to-blue-500", icon: "📘" },
+      { id: 2, short: "Chương 2", name: "Hàng hóa, thị trường & các chủ thể", desc: "Câu 20 – 67: Quy luật giá trị, tiền tệ, cung cầu", color: "from-emerald-500 to-teal-500", icon: "⚖️" },
+      { id: 3, short: "Chương 3", name: "Giá trị thặng dư trong KTTT", desc: "Câu 68 – 124: Tư bản, tiền công, lợi nhuận, địa tô", color: "from-amber-500 to-orange-500", icon: "💰" },
+      { id: 4, short: "Chương 4", name: "Cạnh tranh và độc quyền", desc: "Câu 125 – 158: Độc quyền, tư bản tài chính, nhà nước", color: "from-rose-500 to-pink-500", icon: "🏢" },
+      { id: 5, short: "Chương 5", name: "KTTT định hướng XHCN & lợi ích kinh tế", desc: "Câu 159 – 198: Mô hình VN & hài hòa lợi ích", color: "from-purple-500 to-violet-500", icon: "🇻🇳" },
+      { id: 6, short: "Chương 6", name: "CNH, HĐH & hội nhập quốc tế", desc: "Câu 199 – 236: Cách mạng CN 1.0–4.0 & hội nhập", color: "from-cyan-500 to-sky-500", icon: "🌍" }
+    ];
+
+    // ---------- 2. NGÂN HÀNG CÂU HỎI ĐẠI DIỆN (TỪ DAP_AN_KTCT_236_CAU.DOCX) ----------
+    const DEFAULT_QUESTIONS = [
+      // CHƯƠNG 1 (12 câu)
+      { id: 1, chapter: 1, question: "Kinh tế chính trị Mác – Lênin do ai sáng lập?", options: ["A.Smith và D.Ricardo", "V.I.Lênin và A.Montchretien", "F.Quesnay và W.Petty", "C.Mác và Ph.Ăngghen"], answer: 3, explain: "C.Mác và Ph.Ăngghen là hai nhà sáng lập chủ nghĩa Mác, trong đó có Kinh tế chính trị Mác – Lênin." },
+      { id: 2, chapter: 1, question: "Đối tượng nghiên cứu của Kinh tế chính trị Mác – Lênin là:", options: ["Các quy luật kỹ thuật trong quá trình sản xuất vật chất", "Sự phát triển của lực lượng sản xuất trong mọi thời kỳ lịch sử", "Các quan hệ xã hội của sản xuất và trao đổi trong một phương thức sản xuất", "Các chính sách kinh tế của nhà nước trong nền kinh tế thị trường"], answer: 2, explain: "KTCT Mác – Lênin nghiên cứu các quan hệ xã hội của sản xuất và trao đổi đặt trong mối liên hệ biện chứng với lực lượng sản xuất và kiến trúc thượng tầng." },
+      { id: 3, chapter: 1, question: "Kinh tế chính trị Mác – Lênin được hình thành dựa trên cơ sở nào?", options: ["Phân tích các chính sách kinh tế của các quốc gia tư bản", "Kế thừa và phát triển các giá trị khoa học của kinh tế chính trị trước đó", "Nghiên cứu các tư tưởng triết học cổ đại về kinh tế", "Tổng hợp các lý thuyết kinh tế hiện đại của phương Tây"], answer: 1, explain: "C.Mác và Ph.Ăngghen đã kế thừa có phê phán những giá trị khoa học của kinh tế chính trị cổ điển Anh." },
+      { id: 4, chapter: 1, question: "Nội dung của phương pháp trừu tượng hóa khoa học là:", options: ["Phân tích các hiện tượng kinh tế dựa trên cảm xúc và kinh nghiệm cá nhân", "Tổng hợp tất cả các yếu tố kinh tế để xây dựng mô hình lý thuyết", "Loại bỏ các yếu tố ngẫu nhiên để phát hiện bản chất và quy luật của đối tượng nghiên cứu", "Nghiên cứu các quan hệ kinh tế bằng cách sử dụng thiết bị thí nghiệm"], answer: 2, explain: "Trừu tượng hóa khoa học là gạt bỏ các hiện tượng ngẫu nhiên, tạm thời để nắm bắt bản chất, quy luật bên trong." },
+      { id: 5, chapter: 1, question: "Quy luật kinh tế trong Kinh tế chính trị Mác – Lênin được hiểu như thế nào?", options: ["Sự tác động chủ quan của con người lên quá trình sản xuất", "Các quy định do nhà nước ban hành để điều chỉnh hoạt động kinh tế", "Những thay đổi ngẫu nhiên trong quan hệ sản xuất và trao đổi", "Những mối liên hệ phản ánh bản chất, khách quan, lặp đi lặp lại của hiện tượng và quá trình kinh tế"], answer: 3, explain: "Quy luật kinh tế mang tính khách quan, phản ánh mối liên hệ bản chất và lặp đi lặp lại." },
+      { id: 6, chapter: 1, question: "Chủ nghĩa trọng thương có điểm gì hạn chế khi quan niệm về lợi nhuận?", options: ["Cho rằng lợi nhuận chỉ đến từ thương nghiệp", "Mục tiêu của hoạt động kinh tế là lợi nhuận", "Lợi nhuận thương nghiệp là mua rẻ bán đắt", "Lợi nhuận là trao đổi không ngang giá"], answer: 0, explain: "Chủ nghĩa trọng thương coi trọng lưu thông (thương nghiệp) và cho rằng lợi nhuận sinh ra từ mua rẻ bán đắt." },
+      { id: 9, chapter: 1, question: "Chức năng phương pháp luận của Kinh tế chính trị Mác – Lênin thể hiện ở nội dung nào?", options: ["Hướng dẫn cách xây dựng chính sách kinh tế cụ thể cho từng thời kỳ", "Cung cấp nền tảng lý luận để hiểu sâu các khái niệm kinh tế", "Đưa ra các giải pháp kỹ thuật để cải thiện năng suất lao động", "Phân tích các yếu tố ngẫu nhiên trong quan hệ sản xuất và trao đổi"], answer: 1, explain: "KTCT Mác – Lênin là nền tảng lý luận khoa học giúp nhận thức sâu sắc các khoa học kinh tế chuyên ngành." },
+      { id: 11, chapter: 1, question: "Quy luật kinh tế khác với chính sách kinh tế ở điểm nào?", options: ["Quy luật kinh tế chỉ áp dụng trong sản xuất, còn chính sách kinh tế áp dụng trong trao đổi", "Quy luật kinh tế do nhà nước ban hành, còn chính sách kinh tế tự phát triển", "Quy luật kinh tế thay đổi ngẫu nhiên, còn chính sách kinh tế ổn định", "Quy luật kinh tế mang tính khách quan, còn chính sách kinh tế mang tính chủ quan"], answer: 3, explain: "Quy luật kinh tế tồn tại khách quan; chính sách kinh tế là sản phẩm chủ quan của con người." },
+      { id: 12, chapter: 1, question: "Hạn chế của chủ nghĩa trọng nông là:", options: ["Không nhận ra vai trò của thương mại trong nền kinh tế", "Tập trung quá nhiều vào quan hệ xã hội thay vì sản xuất", "Cho rằng chỉ có nông nghiệp tạo ra giá trị, bỏ qua các ngành khác", "Không giải thích được sự phát triển của công nghệ trong sản xuất"], answer: 2, explain: "Chủ nghĩa trọng nông đề cao nông nghiệp và cho rằng chỉ có nông nghiệp mới tạo ra sản phẩm thuần túy." },
+      { id: 14, chapter: 1, question: "Theo Kinh tế chính trị Mác – Lênin, vì sao lợi nhuận không chỉ đến từ thương mại như chủ nghĩa trọng thương quan niệm?", options: ["Vì chính sách nhà nước điều tiết hoạt động thương mại", "Vì công nghệ hiện đại thay đổi cách thức trao đổi hàng hóa", "Vì sản xuất đóng vai trò quyết định trong việc tạo ra giá trị", "Vì lợi nhuận chủ yếu dựa trên sự cạnh tranh thị trường"], answer: 2, explain: "Giá trị và giá trị thặng dư được tạo ra trong quá trình sản xuất, không phải chỉ ở lưu thông." },
+      { id: 17, chapter: 1, question: "Vì sao nói khi xuất hiện hệ thống lý luận của Adam Smith thì kinh tế chính trị mới chính thức trở thành môn khoa học?", options: ["Vì Adam Smith là người đầu tiên đề xuất khái niệm Kinh tế chính trị", "Vì Adam Smith đã xác định đúng đối tượng nghiên cứu của kinh tế chính trị", "Vì Adam Smith đã tiếp thu, hoàn thiện và mở rộng các kết quả từ trường phái trước", "Vì Adam Smith đã thiết lập các khái niệm và phạm trù để phân tích có hệ thống nền sản xuất tư bản chủ nghĩa"], answer: 3, explain: "A.Smith đã xây dựng được hệ thống phạm trù, khái niệm phân tích có hệ thống nền sản xuất TBCN." },
+      { id: 19, chapter: 1, question: "Đâu là lý do khiến Đảng ta ban hành nhiều chủ trương, chính sách kinh tế kìm hãm sự phát triển trong giai đoạn trước đổi mới?", options: ["Vì Đảng ta chưa nhận thức đúng đắn về các quy luật kinh tế khách quan", "Vì chịu ảnh hưởng từ mô hình kinh tế của Trung Quốc", "Vì nền kinh tế còn chưa phát triển", "Vì Đảng ta thiếu các cơ quan tư vấn, tham mưu về kinh tế"], answer: 0, explain: "Trước đổi mới (1986), cơ chế kế hoạch hóa tập trung bao cấp chưa tôn trọng đầy đủ quy luật khách quan." },
+
+      // CHƯƠNG 2 (14 câu)
+      { id: 20, chapter: 2, question: "Theo Các Mác, sản xuất hàng hóa là:", options: ["Hoạt động sản xuất để tự cung tự cấp trong gia đình", "Hoạt động sản xuất nhằm mục đích trao đổi, mua bán", "Hoạt động sản xuất chỉ phục vụ nhu cầu cá nhân", "Hoạt động sản xuất không cần phân công lao động"], answer: 1, explain: "Sản xuất hàng hóa là kiểu tổ chức kinh tế mà sản phẩm được sản xuất ra nhằm mục đích trao đổi, mua bán." },
+      { id: 21, chapter: 2, question: "Theo Kinh tế chính trị Mác – Lênin, hàng hóa là:", options: ["Sản phẩm tự nhiên, thỏa mãn nhu cầu của con người", "Công cụ lao động dùng trong sản xuất", "Sản phẩm của lao động nhằm thỏa mãn nhu cầu của con người thông qua trao đổi, mua bán", "Tài nguyên thiên nhiên có sẵn trong xã hội"], answer: 2, explain: "Hàng hóa phải đủ 3 yếu tố: là sản phẩm của lao động, thỏa mãn nhu cầu con người, và đi vào tiêu dùng qua trao đổi mua bán." },
+      { id: 22, chapter: 2, question: "Thuộc tính giá trị sử dụng của hàng hóa là:", options: ["Công dụng thỏa mãn nhu cầu của con người", "Lượng lao động xã hội kết tinh trong hàng hóa", "Tỷ lệ trao đổi giữa các hàng hóa", "Giá cả biểu hiện bằng tiền"], answer: 0, explain: "Giá trị sử dụng do thuộc tính tự nhiên của vật thể quy định, là công dụng thỏa mãn nhu cầu nào đó." },
+      { id: 23, chapter: 2, question: "Theo Kinh tế chính trị Mác – Lênin, giá trị của hàng hóa là:", options: ["Công dụng của sản phẩm đối với người tiêu dùng", "Giá cả thị trường của hàng hóa", "Lao động xã hội kết tinh trong hàng hóa", "Số lượng hàng hóa được sản xuất"], answer: 2, explain: "Giá trị hàng hóa là lao động xã hội của người sản xuất hàng hóa kết tinh trong hàng hóa." },
+      { id: 24, chapter: 2, question: "Lượng giá trị của hàng hóa được đo bằng:", options: ["Số lượng sản phẩm được sản xuất trong một giờ", "Giá cả thị trường của hàng hóa", "Lượng lao động xã hội cần thiết để sản xuất ra hàng hóa", "Thời gian lao động cá biệt của từng người sản xuất"], answer: 2, explain: "Thước đo lượng giá trị là thời gian lao động xã hội cần thiết." },
+      { id: 25, chapter: 2, question: "Theo Các Mác, bản chất tiền tệ là:", options: ["Một loại hàng hóa đặc biệt được tách ra làm vật ngang giá chung", "Công cụ quản lý kinh tế của nhà nước", "Sản phẩm tự nhiên không cần lao động", "Phương tiện lưu thông tích trữ giá trị"], answer: 0, explain: "Tiền tệ là hàng hóa đặc biệt được tách ra từ thế giới hàng hóa làm vật ngang giá chung." },
+      { id: 27, chapter: 2, question: "Yêu cầu của quy luật giá trị là:", options: ["Sản xuất và trao đổi dựa trên hao phí lao động cá biệt", "Sản xuất không cần quan tâm đến trao đổi", "Sản xuất và trao đổi dựa trên hao phí lao động xã hội cần thiết", "Trao đổi hàng hóa theo giá trị tự nhiên"], answer: 2, explain: "Quy luật giá trị yêu cầu sản xuất và lưu thông hàng hóa phải dựa trên cơ sở hao phí lao động xã hội cần thiết." },
+      { id: 29, chapter: 2, question: "Sự tách biệt về kinh tế giữa các chủ thể sản xuất dựa trên cơ sở nào?", options: ["Sự tách biệt về năng suất lao động", "Sự tách biệt về sở hữu", "Sự tách biệt trong phân chia ngành nghề", "Sự phát triển của tiền tệ"], answer: 1, explain: "Sự tách biệt về mặt kinh tế dựa trên sự tách biệt về quan hệ sở hữu tư liệu sản xuất." },
+      { id: 32, chapter: 2, question: "Đâu là khuyết tật của nền kinh tế thị trường?", options: ["Không thúc đẩy năng suất lao động", "Loại bỏ sự cạnh tranh giữa các chủ thể", "Giảm phân công lao động xã hội", "Tiềm ẩn rủi ro khủng hoảng kinh tế"], answer: 3, explain: "KTTT có 3 khuyết tật lớn: rủi ro khủng hoảng, cạn kiệt tài nguyên/ô nhiễm, và phân hóa xã hội sâu sắc." },
+      { id: 35, chapter: 2, question: "Quy luật lưu thông tiền tệ yêu cầu:", options: ["Lượng tiền phải cao hơn nhu cầu sản xuất", "Lượng tiền lưu thông phải phù hợp với lưu thông hàng hóa", "Lượng tiền không liên quan đến hàng hóa", "Lượng tiền chỉ phục vụ thanh toán quốc tế"], answer: 1, explain: "M = (P * Q) / V, đảm bảo số lượng tiền cần thiết phù hợp với tổng giá cả hàng hóa và tốc độ lưu thông." },
+      { id: 38, chapter: 2, question: "Cường độ lao động là:", options: ["Năng lực sản xuất của người lao động", "Số lượng sản phẩm được tiêu thụ trên thị trường", "Mức độ khẩn trương, tích cực của lao động trong sản xuất", "Thời gian lao động xã hội cần thiết để sản xuất"], answer: 2, explain: "Cường độ lao động phản ánh mức độ khẩn trương, nặng nhọc, căng thẳng của lao động." },
+      { id: 52, chapter: 2, question: "Hiện nay, mức lạm phát thường được đo lường thông qua chỉ số nào?", options: ["Chỉ số INDEX", "Chỉ số giá trị trao đổi", "Chỉ số giá trị", "Chỉ số CPI"], answer: 3, explain: "Chỉ số giá tiêu dùng (CPI) là thước đo phổ biến nhất để đánh giá mức độ lạm phát." },
+      { id: 65, chapter: 2, question: "Vì sao năng suất lao động ảnh hưởng đến lượng giá trị hàng hóa?", options: ["Vì nó tăng giá trị sử dụng của hàng hóa", "Vì nó làm giảm thời gian lao động xã hội cần thiết", "Vì nó không liên quan đến lao động trừu tượng", "Vì nó tăng giá cả thị trường của hàng hóa"], answer: 1, explain: "Năng suất lao động tăng làm thời gian lao động xã hội cần thiết giảm, do đó lượng giá trị 1 đơn vị hàng hóa giảm." },
+      { id: 67, chapter: 2, question: "Vì sao tăng cường độ lao động không làm thay đổi lượng giá trị của một đơn vị hàng hóa?", options: ["Vì nó chỉ tăng tổng lượng giá trị của tất cả hàng hóa, không ảnh hưởng giá trị đơn vị", "Vì nó làm giảm thời gian lao động xã hội cần thiết", "Vì nó không liên quan đến lao động trừu tượng", "Vì nó chỉ ảnh hưởng đến giá trị sử dụng của hàng hóa"], answer: 0, explain: "Tăng cường độ lao động làm cả số lượng sản phẩm và tổng hao phí lao động cùng tăng theo tỷ lệ tương ứng." },
+
+      // CHƯƠNG 3 (14 câu)
+      { id: 68, chapter: 3, question: "Các Mác định nghĩa giá trị thặng dư là:", options: ["Giá trị mới do lao động tạo ra vượt quá giá trị sức lao động", "Giá trị tư liệu sản xuất chuyển vào sản phẩm", "Giá trị sử dụng của hàng hóa trên thị trường", "Giá trị tiền công mà nhà tư bản trả cho công nhân"], answer: 0, explain: "Giá trị thặng dư (m) là bộ phận giá trị mới dôi ra ngoài giá trị sức lao động do công nhân tạo ra." },
+      { id: 69, chapter: 3, question: "Công thức nào là công thức chung của tư bản?", options: ["H - T - H", "T - H - T’", "T - T - H", "H - H - T"], answer: 1, explain: "Công thức chung của tư bản là T - H - T', với T' = T + ΔT (giá trị thặng dư)." },
+      { id: 70, chapter: 3, question: "Điều kiện để sức lao động trở thành hàng hóa là:", options: ["Người lao động có đủ tư liệu sản xuất và tự do về thân thể", "Người lao động được tự do về thân thể và không có đủ tư liệu sản xuất cần thiết", "Người lao động tự do về thân thể và muốn bán sức lao động", "Người lao động tự do về thân thể và phải ký hợp đồng lao động"], answer: 1, explain: "Hai điều kiện: tự do về thân thể và không có tư liệu sản xuất để tự nuôi sống bản thân." },
+      { id: 72, chapter: 3, question: "Tỷ suất giá trị thặng dư (m') được tính như thế nào?", options: ["Tỷ lệ giữa giá trị thặng dư và tư bản bất biến", "Tỷ lệ giữa giá trị thặng dư và tư bản khả biến", "Tỷ lệ giữa giá trị hàng hóa và chi phí sản xuất", "Tỷ lệ giữa lợi nhuận và tư bản cố định"], answer: 1, explain: "Công thức: m' = (m / v) × 100%, phản ánh trình độ bóc lột của nhà tư bản." },
+      { id: 73, chapter: 3, question: "Theo Các Mác, lợi nhuận được xác định như thế nào?", options: ["Chênh lệch giữa giá trị hàng hóa và chi phí sản xuất", "Giá trị tư liệu sản xuất chuyển vào sản phẩm", "Giá trị sức lao động mà công nhân tạo ra", "Giá trị tiền công trả cho công nhân"], answer: 0, explain: "p = G - k (trong đó G là giá trị hàng hóa, k là chi phí sản xuất)." },
+      { id: 74, chapter: 3, question: "Theo Các Mác, bản chất của tiền công là:", options: ["Giá trị mà nhà tư bản trả vượt quá sức lao động", "Giá trị tư liệu sản xuất chuyển vào sản phẩm", "Giá cả của hàng hóa sức lao động", "Giá trị lợi nhuận mà nhà tư bản thu được"], answer: 2, explain: "Tiền công không phải giá cả của lao động mà là giá cả của hàng hóa sức lao động." },
+      { id: 75, chapter: 3, question: "Tư bản bất biến (c) là:", options: ["Bộ phận tư bản dùng để mua sức lao động", "Bộ phận tư bản tạo ra giá trị thặng dư", "Bộ phận tư bản chuyển nguyên vẹn vào sản phẩm trong quá trình sản xuất", "Bộ phận tư bản thay đổi giá trị trong quá trình sản xuất"], answer: 2, explain: "Tư bản bất biến (máy móc, nguyên liệu) không thay đổi về lượng giá trị trong sản xuất." },
+      { id: 76, chapter: 3, question: "Tích lũy tư bản là:", options: ["Quá trình chuyển hóa giá trị thặng dư thành tư bản phụ thêm", "Quá trình sử dụng toàn bộ giá trị thặng dư cho tiêu dùng cá nhân", "Quá trình giảm quy mô sản xuất của các nhà tư bản", "Không sử dụng sức lao động trong sản xuất"], answer: 0, explain: "Tích lũy tư bản là tư bản hóa giá trị thặng dư để tái sản xuất mở rộng." },
+      { id: 78, chapter: 3, question: "Theo Các Mác, bộ phận nào là tư bản khả biến (v)?", options: ["Tiền công", "Nguyên vật liệu", "Nhà xưởng", "Máy móc, nguyên vật liệu"], answer: 0, explain: "Tiền công dùng để mua hàng hóa sức lao động – nguồn gốc tạo ra giá trị thặng dư." },
+      { id: 84, chapter: 3, question: "Giá trị thặng dư tuyệt đối là:", options: ["Giá trị thặng dư thu được do kéo dài ngày lao động", "Giá trị thặng dư thu được do tăng năng suất lao động", "Giá trị thặng dư thu được do giảm chi phí sản xuất", "Giá trị thặng dư thu được do giảm giá trị sức lao động"], answer: 0, explain: "Kéo dài ngày lao động vượt quá thời gian lao động tất yếu tạo ra giá trị thặng dư tuyệt đối." },
+      { id: 87, chapter: 3, question: "Trong phương pháp sản xuất giá trị thặng dư tương đối, nhà tư bản dùng cách gì để hạ thấp giá trị sức lao động?", options: ["Hạ thấp tiền công", "Giảm năng suất lao động trong ngành tư liệu sản xuất", "Tăng năng suất lao động trong các ngành sản xuất tư liệu sinh hoạt", "Tăng năng suất lao động trong ngành tư liệu sản xuất"], answer: 2, explain: "Tăng năng suất lao động xã hội ở ngành tư liệu sinh hoạt làm giảm giá trị sức lao động." },
+      { id: 96, chapter: 3, question: "Phân chia tư bản thành tư bản bất biến và tư bản khả biến căn cứ vào:", options: ["Vai trò của các bộ phận này trong quá trình sản xuất ra giá trị", "Vai trò trong quá trình sản xuất ra giá trị sử dụng", "Vai trò trong quá trình sản xuất ra sản phẩm", "Vai trò của các bộ phận này trong quá trình sản xuất ra giá trị thặng dư"], answer: 3, explain: "Căn cứ vào vai trò của chúng trong việc tạo ra giá trị thặng dư." },
+      { id: 97, chapter: 3, question: "Khi hình thành lợi nhuận bình quân thì giá trị hàng hóa sẽ chuyển hóa thành:", options: ["Giá cả bình quân", "Giá trị thị trường", "Giá cả sản xuất", "Giá trị sản xuất"], answer: 2, explain: "Giá cả sản xuất = k + p bình quân." },
+      { id: 121, chapter: 3, question: "Xu hướng mua bán, sáp nhập doanh nghiệp phản ánh nội dung nào trong học thuyết giá trị thặng dư của Các Mác?", options: ["Chu chuyển tư bản", "Tuần hoàn tư bản", "Tích tụ tư bản", "Tập trung tư bản"], answer: 3, explain: "Tập trung tư bản là hợp nhất các tư bản cá biệt có sẵn thành một tư bản lớn hơn." },
+
+      // CHƯƠNG 4 (12 câu)
+      { id: 125, chapter: 4, question: "Khái niệm độc quyền trong Kinh tế chính trị Mác – Lênin được định nghĩa là:", options: ["Liên minh giữa các doanh nghiệp lớn, có khả năng thâu tóm việc sản xuất và tiêu thụ một số loại hàng hóa, định ra giá cả độc quyền nhằm thu lợi nhuận độc quyền cao", "Liên minh giữa các doanh nghiệp lớn, nắm trong tay phần lớn hàng hóa", "Liên minh giữa các doanh nghiệp lớn, có khả năng định ra giá cả độc quyền", "Liên minh giữa các doanh nghiệp nhỏ hợp tác với nhau"], answer: 0, explain: "Độc quyền là sự liên minh giữa các doanh nghiệp lớn nhằm thâu tóm sản xuất, tiêu thụ và thu lợi nhuận độc quyền cao." },
+      { id: 126, chapter: 4, question: "Giá cả độc quyền có thể được phân thành:", options: ["Giá cả độc quyền cao và giá cả độc quyền thấp", "Giá cả độc quyền cao và giá cả độc quyền siêu ngạch", "Giá cả độc quyền và giá cạnh tranh", "Giá cả độc quyền hoàn hảo và không hoàn hảo"], answer: 0, explain: "Gồm giá cả độc quyền cao (khi bán) và giá cả độc quyền thấp (khi mua nguyên liệu đầu vào)." },
+      { id: 127, chapter: 4, question: "Một trong những nguyên nhân chính dẫn đến sự hình thành độc quyền là:", options: ["Chi phí sản xuất thấp, bóc lột lao động nhiều", "Sự phát triển của lực lượng sản xuất thúc đẩy sự hình thành các tổ chức độc quyền", "Sự gia nhập thị trường trên thế giới", "Sự phát triển của thị trường"], answer: 1, explain: "Sự phát triển của LLSX thúc đẩy tích tụ và tập trung sản xuất đến mức độ cao hình thành độc quyền." },
+      { id: 129, chapter: 4, question: "Hình thức đầu tư qua mua cổ phiếu, trái phiếu, cho vay thu lợi tức mà không trực tiếp tham gia quản lý được gọi là:", options: ["Đầu tư trực tiếp", "Đầu tư xuyên quốc gia", "Đầu tư gián tiếp", "Đầu tư ủy quyền"], answer: 2, explain: "Đầu tư gián tiếp (FPI) không trực tiếp tham gia quản lý hoạt động sản xuất kinh doanh." },
+      { id: 131, chapter: 4, question: "Hình thức xuất khẩu tư bản xây dựng xí nghiệp mới hoặc mua lại xí nghiệp để trực tiếp kinh doanh gọi là gì?", options: ["Đầu tư trực tiếp", "Đầu tư gián tiếp", "Đầu tư xuyên quốc gia", "Đầu tư đa quốc gia"], answer: 0, explain: "Đầu tư trực tiếp nước ngoài (FDI) nắm quyền trực tiếp quản lý và điều hành." },
+      { id: 133, chapter: 4, question: "Độc quyền nhà nước trong chủ nghĩa tư bản hình thành nhằm phục vụ lợi ích của:", options: ["Các tổ chức độc quyền tư nhân và tiếp tục duy trì, phát triển chủ nghĩa tư bản", "Các tổ chức độc quyền nhà nước", "Toàn thể nhân dân lao động", "Các doanh nghiệp vừa và nhỏ"], answer: 0, explain: "Bản chất phục vụ lợi ích của các tổ chức độc quyền tư nhân và duy trì CNTB." },
+      { id: 135, chapter: 4, question: "Sự hợp nhất giữa tư bản ngân hàng độc quyền với tư bản công nghiệp độc quyền dẫn đến kết quả:", options: ["Hình thành tư bản liên minh độc quyền công nghiệp", "Hình thành tư bản liên minh độc quyền ngân hàng", "Hình thành tư bản tài chính", "Hình thành tư bản độc quyền nhà nước"], answer: 2, explain: "Tư bản tài chính là kết quả hợp nhất giữa tư bản ngân hàng và tư bản công nghiệp độc quyền." },
+      { id: 139, chapter: 4, question: "Cuối thế kỷ XIX đầu thế kỷ XX, luồng vốn xuất khẩu tư bản có đặc điểm như thế nào?", options: ["Chủ yếu từ các nước tư bản sang các nước thuộc địa và phụ thuộc", "Chủ yếu xuất khẩu qua lại giữa các nước tư bản với nhau", "Tập trung chủ yếu vào lĩnh vực sản xuất vũ khí", "Tập trung vào lĩnh vực sản xuất công nghiệp"], answer: 0, explain: "Giai đoạn đầu, các nước đế quốc xuất khẩu tư bản sang thuộc địa để tìm nguồn nguyên liệu và nhân công rẻ." },
+      { id: 144, chapter: 4, question: "Trong những thập kỷ gần đây, luồng vốn xuất khẩu tư bản có đặc điểm như thế nào?", options: ["Chủ yếu từ các nước tư bản phát triển sang các nước kém phát triển", "Chủ yếu xuất khẩu qua lại giữa các nước tư bản phát triển với nhau", "Tập trung vào lĩnh vực sản xuất công nghiệp", "Chủ yếu từ các nước đang phát triển"], answer: 1, explain: "Hiện nay, dòng vốn lớn dịch chuyển qua lại giữa các nước tư bản phát triển với nhau." },
+      { id: 145, chapter: 4, question: "Trong chủ nghĩa tư bản, sự xuất hiện của độc quyền sẽ dẫn đến cạnh tranh như thế nào?", options: ["Thủ tiêu được cạnh tranh", "Giúp cạnh tranh không gay gắt", "Làm cho cạnh tranh trở nên đa dạng và gay gắt hơn", "Trì hoãn được cạnh tranh"], answer: 2, explain: "Độc quyền không thủ tiêu cạnh tranh mà trái lại làm cạnh tranh gay gắt và đa dạng hơn." },
+      { id: 157, chapter: 4, question: "Tổ chức các nước xuất khẩu dầu mỏ OPEC thuộc loại hình độc quyền nào?", options: ["Cácten", "Xanhđica", "Tờrớt", "Côngxoócxiom"], answer: 0, explain: "OPEC là liên minh thỏa thuận về sản lượng và giá cả – điển hình của Cácten (Cartel)." },
+      { id: 158, chapter: 4, question: "Sự xuất hiện của các tổ chức độc quyền tương ứng với cuộc cách mạng công nghiệp lần thứ mấy?", options: ["Cách mạng công nghiệp 1.0", "Cách mạng công nghiệp 2.0", "Cách mạng công nghiệp 3.0", "Cách mạng công nghiệp 4.0"], answer: 1, explain: "Cuộc CMCN 2.0 (cuối thế kỷ XIX đầu XX) thúc đẩy sản xuất lớn và hình thành các tổ chức độc quyền." },
+
+      // CHƯƠNG 5 (12 câu)
+      { id: 159, chapter: 5, question: "Lợi ích nào đóng vai trò quyết định trong việc thúc đẩy hoạt động của từng cá nhân, tổ chức và xã hội?", options: ["Lợi ích vật chất", "Lợi ích tinh thần", "Lợi ích chính trị", "Lợi ích xã hội"], answer: 0, explain: "Lợi ích vật chất là động lực trực tiếp và cơ bản nhất của mọi hoạt động kinh tế." },
+      { id: 160, chapter: 5, question: "Nhà nước sử dụng công cụ nào để đảm bảo sự hài hòa giữa các mối quan hệ lợi ích kinh tế trong xã hội?", options: ["Nhà tù, trại giam", "Các tập đoàn nhà nước", "Các loại hình phạt hành chính", "Công cụ giáo dục, pháp luật, hành chính, kinh tế"], answer: 3, explain: "Nhà nước kết hợp đồng bộ các công cụ giáo dục, pháp luật, hành chính và kinh tế." },
+      { id: 161, chapter: 5, question: "Tổ chức nào đảm nhận vai trò đảm bảo quyền lợi cho người lao động trong doanh nghiệp?", options: ["Đoàn thanh niên", "Chi bộ", "Công đoàn", "Hội phụ nữ"], answer: 2, explain: "Công đoàn là tổ chức đại diện, bảo vệ quyền và lợi ích hợp pháp của người lao động." },
+      { id: 162, chapter: 5, question: "Mô hình liên kết 4 nhà trong nông nghiệp (nhà nông - doanh nghiệp - nhà khoa học - nhà nước) hình thành nên:", options: ["Lợi ích tập thể", "Lợi ích nhóm", "Nhóm lợi ích", "Lợi ích nhà nước"], answer: 2, explain: "Các chủ thể khác ngành liên kết để cùng thực hiện lợi ích chung tạo thành Nhóm lợi ích." },
+      { id: 165, chapter: 5, question: "Trong quan hệ sản xuất của nền kinh tế thị trường, địa vị của chủ thể kinh tế được quyết định bởi yếu tố nào?", options: ["Quan hệ sở hữu về tư liệu sản xuất", "Quan hệ phân phối sản phẩm", "Quan hệ quản lý", "Quan hệ kinh tế"], answer: 0, explain: "Quan hệ sở hữu về tư liệu sản xuất đóng vai trò quyết định địa vị của các chủ thể." },
+      { id: 170, chapter: 5, question: "Khi giải quyết mâu thuẫn giữa các lợi ích kinh tế phải đảm bảo nguyên tắc nào?", options: ["Có sự tham gia của một bên liên quan", "Có sự tham gia của các bên liên quan, có nhân nhượng và đặt lợi ích đất nước lên trên hết", "Chỉ đặt lợi ích cá nhân lên trên hết", "Chỉ cần có sự nhân nhượng giữa các bên"], answer: 1, explain: "Luôn đặt lợi ích đất nước, dân tộc lên trên hết và hài hòa giữa các bên liên quan." },
+      { id: 172, chapter: 5, question: "Khi mâu thuẫn về lợi ích kinh tế xảy ra, người lao động có được phép đấu tranh không?", options: ["Có, nhưng phải tuân thủ pháp luật", "Có, nhưng phải thành lập tổ chức riêng", "Không, phải tuân thủ pháp luật", "Không, phải đảm bảo trật tự xã hội"], answer: 0, explain: "Người lao động có quyền đấu tranh hợp pháp (đình công đúng luật...) theo quy định pháp luật." },
+      { id: 174, chapter: 5, question: "Mô hình kinh tế tổng quát trong suốt thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam là:", options: ["Kinh tế thị trường", "Kinh tế thị trường định hướng xã hội", "Kinh tế thị trường định hướng xã hội chủ nghĩa", "Kinh tế kế hoạch hóa tập trung"], answer: 2, explain: "Đảng ta xác định mô hình tổng quát là KTTT định hướng xã hội chủ nghĩa." },
+      { id: 176, chapter: 5, question: "Công ty cổ phần phân phối cổ tức cho cổ đông theo số lượng cổ phần thuộc hình thức phân phối nào?", options: ["Phân phối theo lao động", "Phân phối theo vốn góp", "Phân phối theo kết quả đầu ra", "Phân phối theo phúc lợi"], answer: 1, explain: "Chia cổ tức theo cổ phần là phân phối theo mức đóng góp vốn." },
+      { id: 179, chapter: 5, question: "Mục tiêu của mô hình KTTT định hướng XHCN ở Việt Nam là hướng tới hệ giá trị:", options: ["Dân giàu, nước mạnh, dân chủ, công bằng, văn minh", "Dân giàu, xã hội công bằng, dân chủ", "Dân giàu, xã hội văn minh, văn hóa phát triển", "Dân giàu, hội nhập thành công"], answer: 0, explain: "Hệ giá trị toàn diện: Dân giàu, nước mạnh, dân chủ, công bằng, văn minh." },
+      { id: 193, chapter: 5, question: "Vì sao thành phần kinh tế nhà nước ở nước ta giữ vai trò chủ đạo?", options: ["Vì kinh tế nhà nước giữ vai trò dẫn đường, định hướng, hỗ trợ các thành phần kinh tế khác cùng phát triển", "Vì kinh tế nhà nước dựa trên sở hữu tập thể", "Vì kinh tế nhà nước là thành phần duy nhất", "Vì kinh tế nhà nước dựa trên sở hữu tư nhân"], answer: 0, explain: "Kinh tế nhà nước là công cụ vật chất quan trọng để Nhà nước định hướng và điều tiết vĩ mô." },
+      { id: 197, chapter: 5, question: "Đặc trưng cơ bản của nền KTTT định hướng XHCN ở Việt Nam về sở hữu và thành phần kinh tế là:", options: ["Một hình thức sở hữu và nhiều thành phần kinh tế", "Nhiều hình thức sở hữu và nhiều thành phần kinh tế", "Nhiều hình thức sở hữu và một thành phần kinh tế", "Một hình thức sở hữu và một thành phần kinh tế"], answer: 1, explain: "Nền kinh tế Việt Nam có nhiều hình thức sở hữu và nhiều thành phần kinh tế bình đẳng." },
+
+      // CHƯƠNG 6 (12 câu)
+      { id: 199, chapter: 6, question: "Cuộc cách mạng công nghiệp nào sử dụng năng lượng nước và hơi nước để cơ khí hóa sản xuất?", options: ["Cách mạng công nghiệp lần thứ nhất", "Cách mạng công nghiệp lần thứ hai", "Cách mạng công nghiệp lần thứ ba", "Cách mạng công nghiệp lần thứ tư"], answer: 0, explain: "CMCN 1.0 (thế kỷ XVIII) gắn với máy hơi nước và năng lượng nước." },
+      { id: 200, chapter: 6, question: "Cuộc cách mạng công nghiệp nào sử dụng năng lượng điện và động cơ điện để tạo dây chuyền sản xuất hàng loạt?", options: ["Cách mạng công nghiệp lần thứ nhất", "Cách mạng công nghiệp lần thứ hai", "Cách mạng công nghiệp lần thứ ba", "Cách mạng công nghiệp lần thứ tư"], answer: 1, explain: "CMCN 2.0 gắn với điện năng, động cơ điện và dây chuyền lắp ráp chuyên môn hóa cao." },
+      { id: 201, chapter: 6, question: "Nội dung nào là biểu hiện của cuộc cách mạng công nghiệp lần thứ ba?", options: ["Hệ thống mạng, máy tính cá nhân, thiết bị điện tử sử dụng công nghệ số", "Trí tuệ nhân tạo, big data, in 3D", "Điện, xăng dầu, động cơ đốt trong", "Năng lượng nước và hơi nước"], answer: 0, explain: "CMCN 3.0 là kỷ nguyên máy tính, công nghệ thông tin và tự động hóa." },
+      { id: 202, chapter: 6, question: "Trong giai đoạn hiện nay, nhà nước ta khẳng định nền kinh tế nào được ưu tiên hàng đầu gắn liền với khoa học - công nghệ?", options: ["Kinh tế thương nghiệp", "Kinh tế tri thức", "Kinh tế nông nghiệp", "Kinh tế công nghiệp"], answer: 1, explain: "CNH, HĐH ở Việt Nam phải gắn với phát triển kinh tế tri thức." },
+      { id: 204, chapter: 6, question: "Mô hình công nghiệp hóa nào ưu tiên phát triển công nghiệp nặng?", options: ["Mô hình công nghiệp hóa kiểu Liên Xô", "Mô hình công nghiệp hóa cổ điển", "Mô hình công nghiệp hóa Nhật Bản", "Mô hình công nghiệp hóa NICs"], answer: 0, explain: "Mô hình kiểu Liên Xô (cũ) tập trung ưu tiên phát triển công nghiệp nặng." },
+      { id: 208, chapter: 6, question: "Thứ tự các mức độ hội nhập kinh tế quốc tế từ thấp đến cao là:", options: ["PTA -> Thị trường chung -> FTA -> CU -> Liên minh kinh tế - tiền tệ", "PTA -> FTA -> CU -> Thị trường chung -> Liên minh kinh tế - tiền tệ", "FTA -> PTA -> CU -> Thị trường chung -> Liên minh kinh tế - tiền tệ", "PTA -> CU -> FTA -> Liên minh kinh tế - tiền tệ -> Thị trường chung"], answer: 1, explain: "Thỏa thuận thương mại ưu đãi (PTA) → Khu vực mậu dịch tự do (FTA) → Liên minh thuế quan (CU) → Thị trường chung → Liên minh kinh tế - tiền tệ." },
+      { id: 209, chapter: 6, question: "Dấu mốc đầu tiên của tiến trình hội nhập kinh tế quốc tế của Việt Nam là:", options: ["Gia nhập Hiệp hội các quốc gia Đông Nam Á (ASEAN)", "Tham gia Khu vực Thương mại tự do ASEAN (AFTA)", "Tham gia diễn đàn APEC", "Gia nhập Tổ chức Thương mại thế giới (WTO)"], answer: 0, explain: "Việt Nam chính thức gia nhập ASEAN năm 1995 – dấu mốc đầu tiên của tiến trình hội nhập." },
+      { id: 210, chapter: 6, question: "Chủ thể nào dẫn dắt và hỗ trợ quá trình hội nhập kinh tế quốc tế ở Việt Nam?", options: ["Nhân dân", "Doanh nghiệp", "Nhà nước", "Đội ngũ trí thức"], answer: 2, explain: "Nhà nước là chủ thể dẫn dắt, tạo khuôn khổ pháp lý và hỗ trợ quá trình hội nhập." },
+      { id: 211, chapter: 6, question: "Chủ thể nào là lực lượng nòng cốt trong quá trình hội nhập kinh tế quốc tế ở Việt Nam?", options: ["Nhà nước và doanh nghiệp", "Doanh nghiệp và doanh nhân", "Doanh nhân và toàn dân", "Toàn dân và đội ngũ trí thức"], answer: 1, explain: "Doanh nghiệp và doanh nhân là lực lượng nòng cốt trực tiếp tham gia thương trường quốc tế." },
+      { id: 212, chapter: 6, question: "Nhiệm vụ trọng tâm trong xây dựng nền kinh tế độc lập, tự chủ là:", options: ["Hoàn thiện thể chế KTTT định hướng XHCN", "Chuyển dịch cơ cấu kinh tế theo hướng hiện đại", "Đẩy mạnh công nghiệp hóa, hiện đại hóa", "Hội nhập kinh tế quốc tế"], answer: 2, explain: "Đẩy mạnh CNH, HĐH giúp nâng cao nội lực, tự chủ của nền kinh tế." },
+      { id: 216, chapter: 6, question: "Internet kết nối vạn vật (IoT) có đặc điểm nổi bật là:", options: ["Chuyển từ lao động thủ công sang máy móc", "Chuyển từ hơi nước sang năng lượng điện", "Dùng máy tính tự động hóa sản xuất", "Liên kết giữa thế giới thực và thế giới ảo để làm việc thông minh và hiệu quả"], answer: 3, explain: "IoT kết nối vạn vật giữa thế giới thực và thế giới ảo (đặc trưng CMCN 4.0)." },
+      { id: 236, chapter: 6, question: "Việc tích cực tham gia các liên kết quốc tế và thực hiện nghiêm túc các cam kết có ý nghĩa gì?", options: ["Nâng cao uy tín, vai trò, tạo dựng lòng tin trong cộng đồng quốc tế", "Bỏ qua các mức độ hội nhập thấp", "Đạt được sự bình đẳng tuyệt đối trong thương mại", "Chỉ để giao lưu văn hóa"], answer: 0, explain: "Thực hiện nghiêm túc cam kết giúp nâng cao vị thế và uy tín quốc gia trên trường quốc tế." }
+    ];
+
+    // ---------- 3. TRẠNG THÁI ỨNG DỤNG & LOCALSTORAGE ----------
+    const LS_KEY_STATE = "ktct_arena_state_v1";
+    const LS_KEY_QUESTIONS = "ktct_arena_questions_v1";
+
+    let QUESTIONS = loadQuestions();
+    let appState = loadState();
+
+    // State cho Practice mode
+    let pracQuestions = [];
+    let pracIndex = 0;
+    let pracAnswers = {}; // { qId: chosenOptionIdx }
+    let pracCombo = 0;
+    let pracScore = 0;
+    let pracHeroHp = 5;
+    let pracMaxHeroHp = 5;
+    let pracChapterTitle = "";
+
+    // ---------- 3B. TẠO HÌNH NHÂN VẬT HOẠT HÌNH SVG (CHIBI / CARTOON) ----------
+    const BOSS_META = {
+      1: { name: "Hiền giả Cổ đại", body: "#3B82F6", accent: "#93C5FD", horn: "#F59E0B", eye: "#FEF08A" },
+      2: { name: "Quái vật Thị trường", body: "#10B981", accent: "#6EE7B7", horn: "#F43F5E", eye: "#FFFFFF" },
+      3: { name: "Trùm Thặng dư", body: "#F59E0B", accent: "#FDE68A", horn: "#B45309", eye: "#FEF2F2" },
+      4: { name: "Bá tước Độc quyền", body: "#E11D48", accent: "#FDA4AF", horn: "#4C0519", eye: "#FDE047" },
+      5: { name: "Hộ vệ Lợi ích", body: "#8B5CF6", accent: "#C4B5FD", horn: "#EC4899", eye: "#FFFFFF" },
+      6: { name: "Cơ giáp 4.0", body: "#06B6D4", accent: "#A5F3FC", horn: "#6366F1", eye: "#67E8F9" },
+      final: { name: "Quái thú Thi cử", body: "#7C3AED", accent: "#F43F5E", horn: "#FBBF24", eye: "#FEF08A" }
+    };
+
+    function getHeroSVG(mood = "normal") {
+      const mouth = mood === "happy"
+        ? `<path d="M44 57 Q52 65 60 57" stroke="#0F172A" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
+        : mood === "sad"
+        ? `<path d="M45 62 Q52 55 59 62" stroke="#0F172A" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
+        : `<path d="M47 59 Q52 62 57 59" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+      const eyes = mood === "happy"
+        ? `<path d="M39 46 Q43 41 47 46" stroke="#0F172A" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+           <path d="M57 46 Q61 41 65 46" stroke="#0F172A" stroke-width="2.8" fill="none" stroke-linecap="round"/>`
+        : mood === "sad"
+        ? `<text x="38" y="49" font-size="11" font-weight="900" fill="#0F172A">×</text>
+           <text x="57" y="49" font-size="11" font-weight="900" fill="#0F172A">×</text>`
+        : `<circle cx="43" cy="46" r="3.6" fill="#0F172A"/><circle cx="44.2" cy="44.8" r="1.3" fill="#FFF"/>
+           <circle cx="61" cy="46" r="3.6" fill="#0F172A"/><circle cx="62.2" cy="44.8" r="1.3" fill="#FFF"/>`;
+      const armR = mood === "happy" || mood === "attack"
+        ? `<path d="M70 72 L86 52" stroke="#6366F1" stroke-width="8" stroke-linecap="round"/>
+           <circle cx="88" cy="48" r="6" fill="#FDE68A" filter="drop-shadow(0 0 6px #F59E0B)"/>`
+        : `<path d="M70 74 L84 68" stroke="#6366F1" stroke-width="8" stroke-linecap="round"/>`;
+
+      return `
+        <svg viewBox="0 0 110 110" class="w-full h-full drop-shadow-xl">
+          <!-- Áo choàng -->
+          <path d="M34 68 Q20 88 26 98 L48 92 Z" fill="#EF4444"/>
+          <!-- Thân -->
+          <rect x="36" y="65" width="32" height="30" rx="12" fill="#4F46E5"/>
+          <!-- Khăn quàng đỏ/vàng -->
+          <path d="M36 66 Q52 75 68 66 L64 73 Q52 80 40 73 Z" fill="#F59E0B"/>
+          <!-- Tay cầm sách -->
+          <path d="M35 74 L20 68" stroke="#6366F1" stroke-width="8" stroke-linecap="round"/>
+          <rect x="10" y="58" width="16" height="18" rx="3" fill="#10B981" stroke="#FEF08A" stroke-width="2"/>
+          <line x1="18" y1="58" x2="18" y2="76" stroke="#FEF08A" stroke-width="1.5"/>
+          ${armR}
+          <!-- Đầu -->
+          <circle cx="52" cy="45" r="22" fill="#FDE6C4"/>
+          <!-- Tóc -->
+          <path d="M30 43 C30 22, 74 22, 74 43 C66 34, 42 32, 30 43 Z" fill="#1E293B"/>
+          <!-- Mũ cử nhân nhỏ -->
+          <polygon points="52,13 76,22 52,30 28,22" fill="#312E81" stroke="#818CF8" stroke-width="1.5"/>
+          <line x1="72" y1="22" x2="72" y2="34" stroke="#FBBF24" stroke-width="2"/>
+          <circle cx="72" cy="35" r="2.2" fill="#FBBF24"/>
+          <!-- Má hồng -->
+          <circle cx="38" cy="54" r="3.2" fill="#FDA4AF" opacity="0.65"/>
+          <circle cx="66" cy="54" r="3.2" fill="#FDA4AF" opacity="0.65"/>
+          ${eyes}
+          ${mouth}
+        </svg>`;
+    }
+
+    function getBossSVG(bossKey = 1, mood = "normal") {
+      const m = BOSS_META[bossKey] || BOSS_META.final;
+      const brow = mood === "hit"
+        ? `<path d="M36 42 L48 48" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+           <path d="M74 42 L62 48" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>`
+        : `<path d="M35 42 L49 46" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+           <path d="M75 42 L61 46" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>`;
+      const mouth = mood === "hit"
+        ? `<circle cx="55" cy="64" r="6" fill="#0F172A"/>`
+        : `<path d="M40 62 Q55 72 70 62" stroke="#0F172A" stroke-width="3" fill="none" stroke-linecap="round"/>
+           <polygon points="46,64 50,70 53,65" fill="#FFF"/>
+           <polygon points="57,65 60,70 64,64" fill="#FFF"/>`;
+
+      return `
+        <svg viewBox="0 0 110 110" class="w-full h-full drop-shadow-xl">
+          <!-- Sừng -->
+          <polygon points="34,30 22,12 44,24" fill="${m.horn}"/>
+          <polygon points="76,30 88,12 66,24" fill="${m.horn}"/>
+          <!-- Tay -->
+          <path d="M24 62 L10 52" stroke="${m.body}" stroke-width="10" stroke-linecap="round"/>
+          <path d="M86 62 L100 52" stroke="${m.body}" stroke-width="10" stroke-linecap="round"/>
+          <!-- Thân quái thú tròn -->
+          <rect x="22" y="26" width="66" height="64" rx="28" fill="${m.body}" stroke="${m.accent}" stroke-width="3"/>
+          <!-- Bụng -->
+          <ellipse cx="55" cy="76" rx="19" ry="11" fill="${m.accent}" opacity="0.35"/>
+          <!-- Mắt -->
+          <circle cx="43" cy="50" r="6.5" fill="${m.eye}"/>
+          <circle cx="67" cy="50" r="6.5" fill="${m.eye}"/>
+          <circle cx="43" cy="50" r="3" fill="#0F172A"/>
+          <circle cx="67" cy="50" r="3" fill="#0F172A"/>
+          ${brow}
+          ${mouth}
+        </svg>`;
+    }
+
+    function triggerBattleEffect(mode, result) {
+      const prefix = mode === "exam" ? "exam" : "prac";
+      const heroWrap = document.getElementById(`${prefix}-hero-wrap`);
+      const bossWrap = document.getElementById(`${prefix}-boss-wrap`);
+      const proj = document.getElementById(`${prefix}-projectile`);
+      const arena = document.getElementById(`${prefix}-arena`);
+      const heroBubble = document.getElementById(`${prefix}-hero-bubble`);
+      const bossBubble = document.getElementById(`${prefix}-boss-bubble`);
+      const bossKey = mode === "exam" ? "final" : (pracQuestions._chapterId || 1);
+
+      if (result === "correct") {
+        heroWrap.innerHTML = getHeroSVG("happy");
+        bossWrap.innerHTML = getBossSVG(bossKey, "hit");
+        heroWrap.classList.remove("anim-hero-attack"); void heroWrap.offsetWidth; heroWrap.classList.add("anim-hero-attack");
+        bossWrap.classList.remove("anim-hit"); void bossWrap.offsetWidth; bossWrap.classList.add("anim-hit");
+        arena.classList.remove("anim-screen-shake"); void arena.offsetWidth; arena.classList.add("anim-screen-shake");
+
+        if (proj) {
+          proj.textContent = "✨";
+          proj.className = "absolute top-1/2 -translate-y-1/2 w-10 h-10 pointer-events-none z-20 flex items-center justify-center text-2xl anim-beam-right";
+          setTimeout(() => proj.classList.add("hidden"), 500);
+        }
+        if (heroBubble) heroBubble.textContent = ["Quá đỉnh!", "Tuyệt chiêu tri thức!", "Chính xác!", "Dễ ợt!"][Math.floor(Math.random() * 4)];
+        if (bossBubble) bossBubble.textContent = ["Á đau quá!", "Sao bạn giỏi thế?!", "Mất máu rồi!"][Math.floor(Math.random() * 3)];
+
+        const dmgEl = document.getElementById(`${prefix}-boss-dmg`);
+        if (dmgEl) {
+          dmgEl.textContent = "-HP!";
+          dmgEl.classList.remove("anim-dmg-float"); void dmgEl.offsetWidth; dmgEl.classList.add("anim-dmg-float");
+        }
+        setTimeout(() => {
+          heroWrap.innerHTML = getHeroSVG("normal");
+          bossWrap.innerHTML = getBossSVG(bossKey, "normal");
+        }, 850);
+      } else {
+        heroWrap.innerHTML = getHeroSVG("sad");
+        bossWrap.innerHTML = getBossSVG(bossKey, "normal");
+        bossWrap.classList.remove("anim-boss-attack"); void bossWrap.offsetWidth; bossWrap.classList.add("anim-boss-attack");
+        heroWrap.classList.remove("anim-hit"); void heroWrap.offsetWidth; heroWrap.classList.add("anim-hit");
+        arena.classList.remove("anim-screen-shake"); void arena.offsetWidth; arena.classList.add("anim-screen-shake");
+
+        if (proj) {
+          proj.textContent = "🔥";
+          proj.className = "absolute top-1/2 -translate-y-1/2 w-10 h-10 pointer-events-none z-20 flex items-center justify-center text-2xl anim-beam-left";
+          setTimeout(() => proj.classList.add("hidden"), 500);
+        }
+        if (heroBubble) heroBubble.textContent = ["Ôi, trượt mất rồi!", "Cố lên câu sau!", "Phải đọc kỹ hơn!"][Math.floor(Math.random() * 3)];
+        if (bossBubble) bossBubble.textContent = ["Haha! Bị lừa rồi!", "Đòn phản công!", "Chưa đủ đâu!"][Math.floor(Math.random() * 3)];
+
+        const dmgEl = document.getElementById(`${prefix}-hero-dmg`);
+        if (dmgEl) {
+          dmgEl.textContent = "-1 ❤️";
+          dmgEl.classList.remove("anim-dmg-float"); void dmgEl.offsetWidth; dmgEl.classList.add("anim-dmg-float");
+        }
+        setTimeout(() => {
+          heroWrap.innerHTML = getHeroSVG("normal");
+        }, 900);
+      }
+    }
+
+    // ---------- 3C. PROCEDURAL BACKGROUND MUSIC (BGM) ----------
+    let bgmOn = false;
+    let bgmTimer = null;
+    let bgmStep = 0;
+    let bgmMode = "practice"; // "practice" | "exam" | "panic"
+    let masterVolume = 0.5;
+
+    function setMasterVolume(val) {
+      masterVolume = parseFloat(val);
+    }
+
+    function toggleBGM() {
+      bgmOn = !bgmOn;
+      document.getElementById("bgm-icon").textContent = bgmOn ? "🎶" : "🔇";
+      document.getElementById("bgm-toggle").classList.toggle("text-amber-300", bgmOn);
+      document.getElementById("bgm-toggle").classList.toggle("border-amber-400/50", bgmOn);
+      if (bgmOn) {
+        ensureAudio();
+        startBGMLoop(bgmMode);
+        showToast("Đã bật nhạc nền kịch tính!", "info");
+      } else {
+        stopBGMLoop();
+      }
+    }
+
+    function stopBGMLoop() {
+      if (bgmTimer) { clearTimeout(bgmTimer); bgmTimer = null; }
+    }
+
+    function startBGMLoop(mode = "practice") {
+      bgmMode = mode;
+      stopBGMLoop();
+      if (!bgmOn) return;
+      ensureAudio();
+
+      const practiceNotes = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 392.00];
+      const examBass = [130.81, 130.81, 155.56, 130.81, 174.61, 155.56, 146.83, 196.00];
+      const examLead = [261.63, 0, 311.13, 392.00, 349.23, 0, 311.13, 293.66];
+
+      const tick = () => {
+        if (!bgmOn) return;
+        try {
+          if (audioCtx && masterVolume > 0.01) {
+            const now = audioCtx.currentTime;
+            if (bgmMode === "practice") {
+              const freq = practiceNotes[bgmStep % practiceNotes.length];
+              const o = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              o.type = "sine";
+              o.frequency.setValueAtTime(freq, now);
+              g.gain.setValueAtTime(0.06 * masterVolume, now);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+              o.connect(g); g.connect(audioCtx.destination);
+              o.start(now); o.stop(now + 0.36);
+            } else {
+              // Bass dồn dập cho đấu Boss / Thi thử
+              const bFreq = examBass[bgmStep % examBass.length];
+              const ob = audioCtx.createOscillator();
+              const gb = audioCtx.createGain();
+              ob.type = "sawtooth";
+              ob.frequency.setValueAtTime(bFreq, now);
+              gb.gain.setValueAtTime(0.055 * masterVolume, now);
+              gb.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+              ob.connect(gb); gb.connect(audioCtx.destination);
+              ob.start(now); ob.stop(now + 0.2);
+
+              // Lead kịch tính
+              const lFreq = examLead[bgmStep % examLead.length];
+              if (lFreq > 0) {
+                const ol = audioCtx.createOscillator();
+                const gl = audioCtx.createGain();
+                ol.type = "triangle";
+                ol.frequency.setValueAtTime(lFreq, now);
+                gl.gain.setValueAtTime(0.05 * masterVolume, now);
+                gl.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                ol.connect(gl); gl.connect(audioCtx.destination);
+                ol.start(now); ol.stop(now + 0.18);
+              }
+            }
+          }
+        } catch (e) {}
+        bgmStep++;
+        const intervalMs = bgmMode === "panic" ? 165 : bgmMode === "exam" ? 220 : 380;
+        bgmTimer = setTimeout(tick, intervalMs);
+      };
+      tick();
+    }
+
+    // State cho Exam mode
+    let examQuestions = [];
+    let examIndex = 0;
+    let examAnswers = {}; // { idx: chosenOptionIdx }
+    let examFlags = new Set(); // Set of idx
+    let examTimeLeft = 60 * 60; // 60 phút (giây)
+    let examTimerInterval = null;
+    let examStartTime = 0;
+    let lastExamResult = null;
+
+    function loadQuestions() {
+      try {
+        const saved = localStorage.getItem(LS_KEY_QUESTIONS);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length >= 10) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+    }
+
+    function loadState() {
+      const def = {
+        xp: 0,
+        maxCombo: 0,
+        highScore: 0,
+        soundOn: true,
+        flaggedIds: [], // ids of questions flagged in practice
+        chapterBest: {}, // { 1: { correct, total } }
+        history: [] // [{ date, score, correct, total, timeStr }]
+      };
+      try {
+        const saved = localStorage.getItem(LS_KEY_STATE);
+        if (saved) return { ...def, ...JSON.parse(saved) };
+      } catch (e) {}
+      return def;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(LS_KEY_STATE, JSON.stringify(appState));
+      } catch (e) {}
+      updateHeaderAndStats();
+    }
+
+    // ---------- 4. HỆ THỐNG CẤP ĐỘ & XP ----------
+    function getLevelInfo(xp) {
+      if (xp >= 2000) return { level: 5, rank: "Giáo sư KTCT", nextXp: 3000, prevXp: 2000 };
+      if (xp >= 1200) return { level: 4, rank: "Thạc sĩ KTCT", nextXp: 2000, prevXp: 1200 };
+      if (xp >= 600)  return { level: 3, rank: "Chuyên gia", nextXp: 1200, prevXp: 600 };
+      if (xp >= 200)  return { level: 2, rank: "Học giả", nextXp: 600, prevXp: 200 };
+      return { level: 1, rank: "Tân binh", nextXp: 200, prevXp: 0 };
+    }
+
+    function addXP(amount) {
+      const oldLvl = getLevelInfo(appState.xp).level;
+      appState.xp += amount;
+      const newLvl = getLevelInfo(appState.xp).level;
+      saveState();
+      if (newLvl > oldLvl) {
+        showToast(`🎉 Thăng cấp! Bạn đã đạt danh hiệu "${getLevelInfo(appState.xp).rank}"!`, "success");
+        launchConfetti(100);
+        playSound("levelup");
+      }
+    }
+
+    // ---------- 5. WEB AUDIO API (ÂM THANH TƯƠNG TÁC NHẸ) ----------
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playSound(type) {
+      if (!appState.soundOn) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.08); // E5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.16); // G5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.18);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === "click") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (type === "levelup" || type === "finish") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = "triangle";
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + i * 0.09);
+            g.gain.setValueAtTime(0.12, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.35);
+            o.start(now + i * 0.09);
+            o.stop(now + i * 0.09 + 0.36);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      appState.soundOn = !appState.soundOn;
+      saveState();
+      syncSoundIcon();
+      if (appState.soundOn) playSound("click");
+    }
+
+    function syncSoundIcon() {
+      document.getElementById("icon-sound-on").classList.toggle("hidden", !appState.soundOn);
+      document.getElementById("icon-sound-off").classList.toggle("hidden", appState.soundOn);
+    }
+
+    // ---------- 6. CONFETTI / PHÁO HOA ----------
+    const confettiCanvas = document.getElementById("confetti-canvas");
+    const cctx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiRaf = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 65) {
+      const colors = ["#6366F1", "#10B981", "#F59E0B", "#EC4899", "#38BDF8", "#A78BFA"];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -15 - Math.random() * 80,
+          w: 6 + Math.random() * 7,
+          h: 4 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 6,
+          vy: 3 + Math.random() * 5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+      if (!confettiRaf) animateConfetti();
+    }
+
+    function animateConfetti() {
+      cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.12; // gravity
+        p.rot += p.vrot;
+        p.life -= 0.006;
+        cctx.save();
+        cctx.translate(p.x, p.y);
+        cctx.rotate((p.rot * Math.PI) / 180);
+        cctx.globalAlpha = Math.max(0, p.life);
+        cctx.fillStyle = p.color;
+        cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cctx.restore();
+      });
+      confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < confettiCanvas.height + 40);
+      if (confettiParticles.length > 0) {
+        confettiRaf = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiRaf = null;
+        cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    // ---------- 7. TOAST NOTIFICATION ----------
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const bg = type === "success" ? "bg-emerald-600/95 border-emerald-400/50"
+               : type === "error" ? "bg-rose-600/95 border-rose-400/50"
+               : "bg-indigo-600/95 border-indigo-400/50";
+      el.className = `${bg} border text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl backdrop-blur-md animate-pop pointer-events-auto`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.3s ease";
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    // ---------- 8. ĐIỀU HƯỚNG VIEW ----------
+    function switchView(viewId) {
+      ["view-home", "view-practice", "view-exam", "view-result"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      document.getElementById("btn-home-nav").classList.toggle("hidden", viewId === "view-home");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goHome() {
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+      playSound("click");
+      updateHeaderAndStats();
+      renderChapterCards();
+      renderHistory();
+      switchView("view-home");
+    }
+
+    // ---------- 9. RENDER TRANG CHỦ ----------
+    function updateHeaderAndStats() {
+      const info = getLevelInfo(appState.xp);
+      const pct = Math.min(100, Math.round(((appState.xp - info.prevXp) / Math.max(1, info.nextXp - info.prevXp)) * 100));
+
+      document.getElementById("hdr-level-num").textContent = info.level;
+      document.getElementById("hdr-rank").textContent = info.rank;
+      document.getElementById("hdr-xp").textContent = appState.xp;
+      document.getElementById("hdr-xp-bar").style.width = `${pct}%`;
+
+      document.getElementById("stat-rank").textContent = info.rank;
+      document.getElementById("stat-xp").textContent = appState.xp;
+      document.getElementById("stat-highscore").textContent = Number(appState.highScore || 0).toFixed(1);
+      document.getElementById("stat-maxcombo").textContent = `${appState.maxCombo || 0} 🔥`;
+      document.getElementById("stat-totalq").textContent = QUESTIONS.length;
+
+      // Flagged badge
+      const flaggedCount = appState.flaggedIds.filter(id => QUESTIONS.some(q => q.id === id)).length;
+      const wrap = document.getElementById("flagged-filter-wrap");
+      wrap.classList.toggle("hidden", flaggedCount === 0);
+      document.getElementById("flagged-count-badge").textContent = flaggedCount;
+    }
+
+    function renderChapterCards() {
+      const grid = document.getElementById("chapter-cards");
+      grid.innerHTML = CHAPTERS.map(ch => {
+        const count = QUESTIONS.filter(q => q.chapter === ch.id).length;
+        const best = appState.chapterBest[ch.id];
+        const bestPct = best && best.total > 0 ? Math.round((best.correct / best.total) * 100) : 0;
+        return `
+          <button onclick="startPractice(${ch.id})"
+            class="glass rounded-3xl p-5 text-left hover:border-indigo-400/50 hover:-translate-y-1 transition-all duration-200 group flex flex-col justify-between gap-4 btn-game">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${ch.color} flex items-center justify-center text-xl shadow-lg">
+                  ${ch.icon}
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-slate-300">
+                  ${count} câu
+                </span>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-indigo-300 uppercase tracking-wider">${ch.short}</div>
+                <h3 class="text-base font-bold text-white group-hover:text-indigo-200 transition mt-0.5">${ch.name}</h3>
+                <p class="text-xs text-slate-400 mt-1">${ch.desc}</p>
+              </div>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-white/5">
+              <div class="flex justify-between text-[11px]">
+                <span class="text-slate-400">Kỷ lục ôn tập</span>
+                <span class="font-bold ${bestPct >= 80 ? 'text-emerald-400' : 'text-indigo-300'}">${best ? `${best.correct}/${best.total} (${bestPct}%)` : 'Chưa làm'}</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r ${ch.color} transition-all duration-500" style="width: ${bestPct}%"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderHistory() {
+      const box = document.getElementById("history-list");
+      if (!appState.history || appState.history.length === 0) {
+        box.innerHTML = `Chưa có lượt thi thử nào. Hãy thử sức với chế độ <strong class="text-indigo-300">Thi thử 60 phút</strong> nhé!`;
+        return;
+      }
+      box.innerHTML = appState.history.slice(0, 6).map(h => `
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 rounded-2xl glass-light">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm ${h.score >= 8 ? 'bg-emerald-500/20 text-emerald-300' : h.score >= 5 ? 'bg-indigo-500/20 text-indigo-300' : 'bg-rose-500/20 text-rose-300'}">
+              ${Number(h.score).toFixed(1)}
+            </div>
+            <div>
+              <div class="text-sm font-bold text-white">Đúng ${h.correct}/${h.total} câu</div>
+              <div class="text-[11px] text-slate-400">${h.date} • Thời gian: ${h.timeStr}</div>
+            </div>
+          </div>
+          <span class="text-xs font-semibold ${h.score >= 5 ? 'text-emerald-400' : 'text-rose-400'}">
+            ${h.score >= 8.5 ? 'Xuất sắc' : h.score >= 7 ? 'Khá giỏi' : h.score >= 5 ? 'Đạt' : 'Cần ôn thêm'}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function clearHistory() {
+      appState.history = [];
+      saveState();
+      renderHistory();
+      showToast("Đã xóa lịch sử thi thử.", "info");
+    }
+
+    // ---------- 10. CHẾ ĐỘ ÔN TẬP TỪNG CHƯƠNG ----------
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startPractice(chapterId) {
+      playSound("click");
+      const ch = CHAPTERS.find(c => c.id === chapterId);
+      const list = QUESTIONS.filter(q => q.chapter === chapterId);
+      if (!list.length) {
+        showToast("Chương này chưa có câu hỏi nào!", "error");
+        return;
+      }
+      pracQuestions = shuffle(list);
+      pracIndex = 0;
+      pracAnswers = {};
+      pracCombo = 0;
+      pracScore = 0;
+      pracHeroHp = pracMaxHeroHp;
+      pracChapterTitle = `${ch.short}: ${ch.name}`;
+      document.getElementById("prac-chapter-tag").textContent = ch.short;
+      document.getElementById("prac-chapter-title").textContent = ch.name;
+      document.getElementById("prac-total").textContent = pracQuestions.length;
+      pracQuestions._chapterId = chapterId;
+
+      // Render nhân vật đấu trường
+      document.getElementById("prac-hero-wrap").innerHTML = getHeroSVG("normal");
+      document.getElementById("prac-boss-wrap").innerHTML = getBossSVG(chapterId, "normal");
+      document.getElementById("prac-boss-name").textContent = BOSS_META[chapterId]?.name || "Boss";
+      document.getElementById("prac-boss-hp-bar").style.width = "100%";
+      document.getElementById("prac-boss-hp-text").textContent = "100%";
+      document.getElementById("prac-hero-hp-bar").style.width = "100%";
+      document.getElementById("prac-hero-hp-text").textContent = "❤️".repeat(pracHeroHp);
+      document.getElementById("prac-hero-bubble").textContent = "Sẵn sàng chiến đấu!";
+      document.getElementById("prac-boss-bubble").textContent = "Thử trả lời xem!";
+      if (bgmOn) startBGMLoop("practice");
+
+      switchView("view-practice");
+      renderPracticeQuestion();
+    }
+
+    function startFlaggedPractice() {
+      playSound("click");
+      const list = QUESTIONS.filter(q => appState.flaggedIds.includes(q.id));
+      if (!list.length) {
+        showToast("Chưa có câu nào được đánh dấu.", "info");
+        return;
+      }
+      pracQuestions = shuffle(list);
+      pracIndex = 0;
+      pracAnswers = {};
+      pracCombo = 0;
+      pracScore = 0;
+      pracHeroHp = pracMaxHeroHp;
+      pracQuestions._chapterId = null;
+      document.getElementById("prac-chapter-tag").textContent = "Ôn tập đặc biệt";
+      document.getElementById("prac-chapter-title").textContent = "Các câu đã đánh dấu";
+      document.getElementById("prac-total").textContent = pracQuestions.length;
+      document.getElementById("prac-hero-wrap").innerHTML = getHeroSVG("normal");
+      document.getElementById("prac-boss-wrap").innerHTML = getBossSVG("final", "normal");
+      document.getElementById("prac-boss-name").textContent = "Boss Tổng Hợp";
+      document.getElementById("prac-boss-hp-bar").style.width = "100%";
+      document.getElementById("prac-boss-hp-text").textContent = "100%";
+      document.getElementById("prac-hero-hp-bar").style.width = "100%";
+      document.getElementById("prac-hero-hp-text").textContent = "❤️".repeat(pracHeroHp);
+      switchView("view-practice");
+      renderPracticeQuestion();
+    }
+
+    function renderPracticeQuestion() {
+      const q = pracQuestions[pracIndex];
+      const answered = pracAnswers[q.id];
+      const pct = Math.round(((pracIndex + 1) / pracQuestions.length) * 100);
+
+      document.getElementById("prac-progress-bar").style.width = `${pct}%`;
+      document.getElementById("prac-q-index").textContent = `Câu ${pracIndex + 1} / ${pracQuestions.length}`;
+      document.getElementById("prac-q-origin").textContent = `Chương ${q.chapter} • Mã câu #${q.id}`;
+      document.getElementById("prac-q-text").textContent = q.question;
+      document.getElementById("prac-combo").textContent = pracCombo;
+      document.getElementById("prac-score").textContent = pracScore;
+
+      // Flag button state
+      const isFlagged = appState.flaggedIds.includes(q.id);
+      document.getElementById("prac-flag-icon").textContent = isFlagged ? "★" : "☆";
+      document.getElementById("prac-flag-text").textContent = isFlagged ? "Đã đánh dấu" : "Đánh dấu";
+      document.getElementById("prac-flag-btn").classList.toggle("text-amber-300", isFlagged);
+      document.getElementById("prac-flag-btn").classList.toggle("border-amber-400/50", isFlagged);
+
+      // Options
+      const letters = ["A", "B", "C", "D"];
+      const optBox = document.getElementById("prac-options");
+      optBox.innerHTML = q.options.map((opt, idx) => {
+        let cls = "glass-light border-white/10 text-slate-100";
+        if (answered !== undefined) {
+          if (idx === q.answer) {
+            cls = "bg-emerald-500/20 border-emerald-400 text-emerald-200 font-semibold";
+          } else if (idx === answered && answered !== q.answer) {
+            cls = "bg-rose-500/20 border-rose-400 text-rose-200";
+          } else {
+            cls = "glass-light border-white/5 text-slate-400 opacity-60";
+          }
+        }
+        return `
+          <button onclick="selectPracticeAnswer(${idx})" ${answered !== undefined ? "disabled" : ""}
+            class="option-btn w-full text-left p-4 rounded-2xl border flex items-start gap-3 ${cls}">
+            <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-xs font-black shrink-0">${letters[idx]}</span>
+            <span class="text-sm sm:text-base leading-snug pt-0.5">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Feedback box
+      const fb = document.getElementById("prac-feedback");
+      if (answered !== undefined) {
+        const isRight = answered === q.answer;
+        fb.classList.remove("hidden");
+        fb.className = `rounded-2xl p-4 border text-sm leading-relaxed ${isRight ? "bg-emerald-500/15 border-emerald-400/40 text-emerald-100" : "bg-rose-500/15 border-rose-400/40 text-rose-100"}`;
+        fb.innerHTML = `
+          <div class="font-bold mb-1">${isRight ? "🎉 Chính xác! +10 XP" : `❌ Chưa đúng! Đáp án đúng là ${letters[q.answer]}`}</div>
+          <div class="text-xs opacity-90">${q.explain || "Hãy xem lại nội dung giáo trình để nắm vững kiến thức này."}</div>
+        `;
+      } else {
+        fb.classList.add("hidden");
+      }
+
+      document.getElementById("prac-prev-btn").disabled = pracIndex === 0;
+      document.getElementById("prac-next-btn").textContent = pracIndex === pracQuestions.length - 1 ? "Hoàn thành chương 🎉" : "Câu tiếp theo →";
+    }
+
+    function selectPracticeAnswer(idx) {
+      const q = pracQuestions[pracIndex];
+      if (pracAnswers[q.id] !== undefined) return;
+      pracAnswers[q.id] = idx;
+      const card = document.getElementById("prac-card");
+
+      if (idx === q.answer) {
+        pracScore++;
+        pracCombo++;
+        if (pracCombo > appState.maxCombo) appState.maxCombo = pracCombo;
+        playSound("correct");
+        triggerBattleEffect("practice", "correct");
+        const bossPct = Math.max(0, Math.round(((pracQuestions.length - pracScore) / pracQuestions.length) * 100));
+        document.getElementById("prac-boss-hp-bar").style.width = `${bossPct}%`;
+        document.getElementById("prac-boss-hp-text").textContent = `${bossPct}%`;
+        card.classList.remove("correct-glow");
+        void card.offsetWidth;
+        card.classList.add("correct-glow");
+        addXP(10 + Math.min(pracCombo, 5) * 2);
+        if (pracCombo > 0 && pracCombo % 3 === 0) {
+          launchConfetti(45);
+          showToast(`🔥 Combo ${pracCombo}! Bạn đang học rất vào guồng!`, "success");
+        }
+      } else {
+        pracCombo = 0;
+        pracHeroHp = Math.max(0, pracHeroHp - 1);
+        document.getElementById("prac-hero-hp-bar").style.width = `${(pracHeroHp / pracMaxHeroHp) * 100}%`;
+        document.getElementById("prac-hero-hp-text").textContent = pracHeroHp > 0 ? "❤️".repeat(pracHeroHp) : "💔";
+        playSound("wrong");
+        triggerBattleEffect("practice", "wrong");
+        card.classList.remove("animate-shake");
+        void card.offsetWidth;
+        card.classList.add("animate-shake");
+      }
+
+      saveState();
+      renderPracticeQuestion();
+    }
+
+    function toggleFlagCurrentPractice() {
+      const q = pracQuestions[pracIndex];
+      const idx = appState.flaggedIds.indexOf(q.id);
+      if (idx >= 0) {
+        appState.flaggedIds.splice(idx, 1);
+        showToast("Đã bỏ đánh dấu câu hỏi.", "info");
+      } else {
+        appState.flaggedIds.push(q.id);
+        showToast("Đã đánh dấu câu hỏi để ôn lại!", "info");
+      }
+      playSound("click");
+      saveState();
+      renderPracticeQuestion();
+    }
+
+    function prevPractice() {
+      if (pracIndex > 0) {
+        pracIndex--;
+        playSound("click");
+        renderPracticeQuestion();
+      }
+    }
+
+    function nextPractice() {
+      playSound("click");
+      if (pracIndex < pracQuestions.length - 1) {
+        pracIndex++;
+        renderPracticeQuestion();
+      } else {
+        const chId = pracQuestions._chapterId;
+        if (chId) {
+          const prev = appState.chapterBest[chId];
+          if (!prev || pracScore / pracQuestions.length >= prev.correct / prev.total) {
+            appState.chapterBest[chId] = { correct: pracScore, total: pracQuestions.length };
+          }
+        }
+        saveState();
+        launchConfetti(80);
+        playSound("finish");
+        showToast(`Hoàn thành! Bạn đạt ${pracScore}/${pracQuestions.length} câu đúng.`, "success");
+        goHome();
+      }
+    }
+
+    // ---------- 11. CHẾ ĐỘ THI THỬ 60 PHÚT (40 CÂU) ----------
+    function startExamMode() {
+      playSound("click");
+      if (QUESTIONS.length < 40) {
+        showToast(`Ngân hàng hiện có ${QUESTIONS.length} câu. Đang tạo đề thi với toàn bộ câu hỏi.`, "info");
+      }
+      examQuestions = shuffle(QUESTIONS).slice(0, 40);
+      examIndex = 0;
+      examAnswers = {};
+      examFlags = new Set();
+      examTimeLeft = 60 * 60;
+      examStartTime = Date.now();
+
+      // Khởi tạo đấu trường Boss cuối
+      document.getElementById("exam-hero-wrap").innerHTML = getHeroSVG("normal");
+      document.getElementById("exam-boss-wrap").innerHTML = getBossSVG("final", "normal");
+      document.getElementById("exam-boss-hp-bar").style.width = "100%";
+      document.getElementById("exam-boss-hp-text").textContent = `${examQuestions.length}/${examQuestions.length}`;
+      if (bgmOn) startBGMLoop("exam");
+
+      switchView("view-exam");
+      renderExamTimer();
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      examTimerInterval = setInterval(() => {
+        examTimeLeft--;
+        renderExamTimer();
+        if (examTimeLeft === 300 && bgmOn) startBGMLoop("panic");
+        if (examTimeLeft <= 0) {
+          clearInterval(examTimerInterval);
+          examTimerInterval = null;
+          showToast("⏰ Hết giờ làm bài! Hệ thống đang chấm điểm.", "info");
+          submitExam();
+        }
+      }, 1000);
+
+      renderExamQuestion();
+      renderExamNavGrid();
+    }
+
+    function renderExamTimer() {
+      const m = Math.floor(examTimeLeft / 60);
+      const s = examTimeLeft % 60;
+      document.getElementById("exam-timer").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      const box = document.getElementById("exam-timer-box");
+      if (examTimeLeft <= 300) {
+        box.className = "px-4 py-2 rounded-xl bg-rose-500/25 border border-rose-400/60 font-mono font-black text-lg text-rose-300 flex items-center gap-2 animate-pulse";
+      } else {
+        box.className = "px-4 py-2 rounded-xl bg-indigo-500/20 border border-indigo-400/30 font-mono font-black text-lg text-indigo-200 flex items-center gap-2";
+      }
+    }
+
+    function renderExamQuestion() {
+      const q = examQuestions[examIndex];
+      const chosen = examAnswers[examIndex];
+      const letters = ["A", "B", "C", "D"];
+
+      document.getElementById("exam-q-num").textContent = `Câu ${examIndex + 1} / ${examQuestions.length}`;
+      document.getElementById("exam-q-chapter").textContent = `Chương ${q.chapter}`;
+      document.getElementById("exam-q-text").textContent = q.question;
+      document.getElementById("exam-answered-count").textContent = Object.keys(examAnswers).length;
+
+      const flagged = examFlags.has(examIndex);
+      document.getElementById("exam-flag-text").textContent = flagged ? "Đã gắn cờ" : "Gắn cờ";
+      document.getElementById("exam-flag-btn").classList.toggle("bg-amber-500/25", flagged);
+      document.getElementById("exam-flag-btn").classList.toggle("text-amber-300", flagged);
+
+      document.getElementById("exam-options").innerHTML = q.options.map((opt, idx) => {
+        const active = chosen === idx;
+        return `
+          <button onclick="selectExamAnswer(${idx})"
+            class="option-btn w-full text-left p-4 rounded-2xl border flex items-start gap-3 ${active ? 'bg-indigo-600/30 border-indigo-400 text-white font-semibold' : 'glass-light border-white/10 text-slate-200'}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${active ? 'bg-indigo-500 text-white' : 'bg-white/10 text-slate-200'}">${letters[idx]}</span>
+            <span class="text-sm sm:text-base leading-snug pt-0.5">${opt}</span>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("exam-prev-btn").disabled = examIndex === 0;
+      document.getElementById("exam-next-btn").textContent = examIndex === examQuestions.length - 1 ? "Xem lại câu 1" : "Câu tiếp →";
+    }
+
+    function selectExamAnswer(idx) {
+      examAnswers[examIndex] = idx;
+      playSound("click");
+      const answeredCount = Object.keys(examAnswers).length;
+      const remain = Math.max(0, examQuestions.length - answeredCount);
+      document.getElementById("exam-boss-hp-bar").style.width = `${(remain / examQuestions.length) * 100}%`;
+      document.getElementById("exam-boss-hp-text").textContent = `${remain}/${examQuestions.length}`;
+      renderExamQuestion();
+      renderExamNavGrid();
+    }
+    function goHome() {
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+      if (bgmOn) startBGMLoop("practice");
+      playSound("click");
+      updateHeaderAndStats();
+      renderChapterCards();
+      renderHistory();
+      switchView("view-home");
+    }
+
+    function examPrev() {
+      if (examIndex > 0) {
+        examIndex--;
+        playSound("click");
+        renderExamQuestion();
+        renderExamNavGrid();
+      }
+    }
+
+    function examNext() {
+      examIndex = (examIndex + 1) % examQuestions.length;
+      playSound("click");
+      renderExamQuestion();
+      renderExamNavGrid();
+    }
+
+    function jumpToExamQuestion(i) {
+      examIndex = i;
+      playSound("click");
+      renderExamQuestion();
+      renderExamNavGrid();
+    }
+
+    function renderExamNavGrid() {
+      const grid = document.getElementById("exam-nav-grid");
+      grid.innerHTML = examQuestions.map((_, i) => {
+        let cls = "bg-slate-800/80 border-white/10 text-slate-300";
+        if (i === examIndex) cls = "bg-indigo-600 border-indigo-300 text-white ring-2 ring-indigo-400/50";
+        else if (examFlags.has(i)) cls = "bg-amber-500/80 border-amber-300 text-slate-950 font-black";
+        else if (examAnswers[i] !== undefined) cls = "bg-emerald-500/75 border-emerald-300/60 text-white font-bold";
+        return `
+          <button onclick="jumpToExamQuestion(${i})"
+            class="h-9 rounded-lg border text-xs font-semibold transition hover:scale-105 ${cls}">
+            ${i + 1}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function openSubmitConfirm() {
+      const done = Object.keys(examAnswers).length;
+      const total = examQuestions.length;
+      document.getElementById("modal-submit-msg").textContent =
+        done < total
+          ? `Bạn mới hoàn thành ${done}/${total} câu hỏi. Vẫn còn ${total - done} câu chưa chọn đáp án. Bạn có chắc muốn nộp bài ngay?`
+          : `Bạn đã hoàn thành đủ ${total}/${total} câu hỏi. Bạn có chắc muốn nộp bài ngay bây giờ?`;
+      document.getElementById("modal-submit").classList.remove("hidden");
+    }
+
+    function closeSubmitConfirm() {
+      document.getElementById("modal-submit").classList.add("hidden");
+    }
+
+    function submitExam() {
+      closeSubmitConfirm();
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+
+      const elapsedSec = Math.min(3600, Math.round((Date.now() - examStartTime) / 1000));
+      const em = Math.floor(elapsedSec / 60);
+      const es = elapsedSec % 60;
+      const timeStr = `${String(em).padStart(2, "0")}:${String(es).padStart(2, "0")}`;
+
+      let correct = 0;
+      const chStats = {};
+      CHAPTERS.forEach(c => chStats[c.id] = { correct: 0, total: 0 });
+
+      examQuestions.forEach((q, i) => {
+        chStats[q.chapter].total++;
+        if (examAnswers[i] === q.answer) {
+          correct++;
+          chStats[q.chapter].correct++;
+        }
+      });
+
+      const score10 = (correct / examQuestions.length) * 10;
+      const gainedXp = correct * 5;
+      addXP(gainedXp);
+
+      if (score10 > appState.highScore) appState.highScore = score10;
+      appState.history.unshift({
+        date: new Date().toLocaleDateString("vi-VN"),
+        score: score10,
+        correct,
+        total: examQuestions.length,
+        timeStr
+      });
+      appState.history = appState.history.slice(0, 15);
+      saveState();
+
+      lastExamResult = { chStats };
+
+      // Render kết quả
+      document.getElementById("res-score-10").textContent = score10.toFixed(2).replace(/\.00$/, ".0");
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = examQuestions.length - correct;
+      document.getElementById("res-time").textContent = timeStr;
+      document.getElementById("res-xp").textContent = `+${gainedXp} XP`;
+      document.getElementById("res-badge-title").textContent =
+        score10 >= 9 ? "🏆 Đỉnh cao KTCT! Kiến thức vững như bàn thạch!"
+        : score10 >= 8 ? "🎉 Xuất sắc! Sẵn sàng đạt điểm A môn KTCT!"
+        : score10 >= 6.5 ? "👏 Khá tốt! Ôn thêm vài chương nữa sẽ tuyệt vời!"
+        : score10 >= 5 ? "💪 Đã đạt yêu cầu! Hãy xem lại các câu sai nhé."
+        : "📚 Đừng nản! Ôn tập từng chương rồi thi lại nhé!";
+
+      // Biểu đồ năng lực theo chương
+      const chart = document.getElementById("res-chapter-chart");
+      chart.innerHTML = CHAPTERS.map(ch => {
+        const st = chStats[ch.id];
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs sm:text-sm">
+              <span class="font-semibold text-slate-200">${ch.icon} ${ch.short}: ${ch.name}</span>
+              <span class="font-bold ${pct >= 75 ? 'text-emerald-400' : pct >= 50 ? 'text-amber-300' : 'text-rose-400'}">${st.correct}/${st.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r ${ch.color} transition-all duration-700" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      filterResultReview("all");
+      switchView("view-result");
+      playSound("finish");
+      if (score10 >= 7) launchConfetti(120);
+    }
+
+    function filterResultReview(mode) {
+      const letters = ["A", "B", "C", "D"];
+      const box = document.getElementById("res-review-list");
+      const items = examQuestions.map((q, i) => ({ q, i, chosen: examAnswers[i], ok: examAnswers[i] === q.answer }))
+                                 .filter(it => mode === "all" ? true : !it.ok);
+
+      if (!items.length) {
+        box.innerHTML = `<div class="text-center py-6 text-emerald-300 font-semibold">Bạn không có câu sai nào! Tuyệt vời!</div>`;
+        return;
+      }
+
+      box.innerHTML = items.map(it => `
+        <div class="p-4 rounded-2xl border ${it.ok ? 'bg-emerald-500/10 border-emerald-400/25' : 'bg-rose-500/10 border-rose-400/30'} space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold ${it.ok ? 'text-emerald-300' : 'text-rose-300'}">Câu ${it.i + 1} (Chương ${it.q.chapter}) • ${it.ok ? 'ĐÚNG' : 'SAI'}</span>
+          </div>
+          <div class="text-sm font-semibold text-white">${it.q.question}</div>
+          <div class="text-xs text-slate-300">
+            Bạn chọn: <strong class="${it.ok ? 'text-emerald-300' : 'text-rose-300'}">${it.chosen !== undefined ? `${letters[it.chosen]}) ${it.q.options[it.chosen]}` : 'Chưa chọn'}</strong>
+          </div>
+          ${!it.ok ? `<div class="text-xs text-emerald-300">Đáp án đúng: <strong>${letters[it.q.answer]}) ${it.q.options[it.q.answer]}</strong></div>` : ""}
+          ${it.q.explain ? `<div class="text-[11px] text-slate-400 italic">${it.q.explain}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    // ---------- 12. MODAL NHẬP / XUẤT JSON ----------
+    function openJsonModal() {
+      document.getElementById("json-textarea").value = JSON.stringify(QUESTIONS, null, 2);
+      document.getElementById("modal-json").classList.remove("hidden");
+    }
+
+    function closeJsonModal() {
+      document.getElementById("modal-json").classList.add("hidden");
+    }
+
+    function exportCurrentJson() {
+      const ta = document.getElementById("json-textarea");
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Đã sao chép toàn bộ JSON câu hỏi vào clipboard!", "success");
+      } catch (e) {
+        showToast("Không thể tự động sao chép, vui lòng nhấn Ctrl+C.", "info");
+      }
+    }
+
+    function importCustomJson() {
+      try {
+        const parsed = JSON.parse(document.getElementById("json-textarea").value);
+        if (!Array.isArray(parsed) || parsed.length === 0) throw new Error("Mảng JSON rỗng hoặc không hợp lệ.");
+        for (const item of parsed) {
+          if (!item.question || !Array.isArray(item.options) || item.options.length < 2 || typeof item.answer !== "number" || !item.chapter) {
+            throw new Error("Thiếu trường bắt buộc (chapter, question, options, answer).");
+          }
+        }
+        QUESTIONS = parsed;
+        localStorage.setItem(LS_KEY_QUESTIONS, JSON.stringify(QUESTIONS));
+        updateHeaderAndStats();
+        renderChapterCards();
+        closeJsonModal();
+        showToast(`Đã cập nhật thành công ${QUESTIONS.length} câu hỏi!`, "success");
+      } catch (err) {
+        showToast(`Lỗi JSON: ${err.message}`, "error");
+      }
+    }
+
+    function resetDefaultQuestions() {
+      QUESTIONS = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
+      localStorage.removeItem(LS_KEY_QUESTIONS);
+      document.getElementById("json-textarea").value = JSON.stringify(QUESTIONS, null, 2);
+      updateHeaderAndStats();
+      renderChapterCards();
+      showToast("Đã khôi phục bộ câu hỏi mặc định!", "info");
+    }
+
+    // ---------- 13. KHỞI TẠO ----------
+    window.addEventListener("load", () => {
+      syncSoundIcon();
+      updateHeaderAndStats();
+      renderChapterCards();
+      renderHistory();
+    });
+  </script>
+</body>
+</html>
